@@ -1,0 +1,41 @@
+.env
+.env.*
+!.env.example
+java/target/
+/.controltrip-*/
+*.log
+backups/
+*.dump
+*.backup
+*.class
+.postgres/
+*.vpp.bak_*
+*.vpp.lck
+
+# Pacotes de entrega e evidencias geradas com caminhos locais
+docs/ControlTrip_*.zip
+docs/evidencias/ambiente-aceite.json
+docs/evidencias/TEST-*.xml
+docs/evidencias/interface-atualizada.jpg
+
+# Material de aula: consultar no portal da disciplina
+Enunciado_Trabalho_A1.pdf
+
+# Metadados locais das IDEs e do sistema operacional
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Notas auxiliares e utilitario de publicacao mantidos localmente
+/Plano_Implementacao_ControlTrip.md
+/docs/avaliacao-interface.md
+/scripts/Publicar-Grupo.ps1
+
+# Evidencia do ambiente anterior
+docs/evidencias/docker.txt

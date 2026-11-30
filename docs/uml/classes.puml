@@ -1,0 +1,69 @@
+@startuml
+top to bottom direction
+class Viagem {
+  -id : Integer
+  -status : String
+  +isPermiteAlterarDespesas() : boolean
+}
+class Despesa {
+  -id : Integer
+  -valor : BigDecimal
+  -data : LocalDate
+  -pagamento : Pagamento
+  -anexo : String
+  -observacao : String
+  +validar() : void
+  +atualizar(dados : Despesa) : void
+}
+class Categoria {
+  -id : Integer
+  -nome : String
+}
+enum Pagamento {
+  DINHEIRO
+  CARTAO_CORPORATIVO
+  REEMBOLSO
+}
+class DespesaController {
+  +listar(viagemId)
+  +cadastrar(viagemId, dados)
+  +atualizar(viagemId, despesaId, dados)
+  +excluir(viagemId, despesaId)
+  +exportar(viagemId)
+}
+interface DespesaRepository {
+  +findByIdAndViagem_Id(id, viagemId)
+}
+interface JpaRepository
+interface RelatorioRepository {
+  +buscarPorViagem(viagemId)
+}
+class LinhaRelatorio
+class ResumoDespesas {
+  -total : BigDecimal
+  +getDespesas()
+  +getTotal()
+}
+abstract class "RelatorioDespesas<T>" as RelatorioDespesas {
+  +gerar(viagemId) : T
+  #formatar(resumo) : T
+}
+class RelatorioParaApi
+class RelatorioCsv
+Viagem "1" <-- "0..*" Despesa
+Categoria "1" <-- "0..*" Despesa
+Despesa --> Pagamento
+DespesaController --> DespesaRepository
+DespesaRepository --|> JpaRepository
+DespesaController ..> RelatorioDespesas
+RelatorioDespesas --> RelatorioRepository
+RelatorioRepository ..> LinhaRelatorio
+ResumoDespesas "1" o-- "0..*" LinhaRelatorio
+RelatorioDespesas <|-- RelatorioParaApi
+RelatorioDespesas <|-- RelatorioCsv
+note bottom
+Recorte das classes do CRUD e dos relatórios.
+Viagem também se associa a Funcionario, Cidade e Moeda.
+O Spring fornece a implementação dos repositories.
+end note
+@enduml

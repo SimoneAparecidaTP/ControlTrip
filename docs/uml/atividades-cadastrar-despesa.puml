@@ -1,0 +1,33 @@
+@startuml
+title UC05 Registrar despesa
+|Colaborador|
+start
+:Selecionar viagem;
+:Escolher Nova despesa;
+|Sistema|
+:Exibir formulário;
+|Colaborador|
+:Preencher campos;
+:Escolher Salvar;
+|Sistema|
+:Conferir viagem;
+if (Viagem elegível?) then (sim)
+    :Validar dados;
+    while (Dados inválidos?) is (sim)
+        :Exibir erro e manter formulário;
+        |Colaborador|
+        :Corrigir campos e salvar;
+        |Sistema|
+        :Conferir viagem e validar novamente;
+    endwhile (não)
+    :Gravar despesa e auditoria na transação;
+    if (Gravação confirmada?) then (sim)
+        :Atualizar lista e total;
+    else (não)
+        :Reverter transação e informar falha;
+    endif
+else (não)
+    :Informar viagem indisponível;
+endif
+stop
+@enduml

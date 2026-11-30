@@ -1,0 +1,16 @@
+@startuml
+title Viagem no sistema completo projetado
+[*] --> RASCUNHO
+RASCUNHO --> PENDENTE: enviar para análise
+PENDENTE --> APROVADO: aprovar
+PENDENTE --> REJEITADO: rejeitar [motivo informado]
+APROVADO --> CONCLUIDO: concluir prestação de contas
+REJEITADO --> [*]
+CONCLUIDO --> [*]
+note right of APROVADO
+O MVP recebe viagens pré-cadastradas
+e edita suas despesas em BRL.
+As transições deste diagrama são
+evolução planejada do produto.
+end note
+@enduml

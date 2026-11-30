@@ -1,0 +1,10 @@
+{
+  "data": "2026-11-29T19:55:49.8580237-03:00",
+  "aprovado": true,
+  "ambiente": "PostgreSQL local",
+  "bancoOriginal": "controltrip",
+  "bancoRestaurado": "controltrip_restore_20261129_195547_66a0e2",
+  "arquivoDump": "backups/controltrip_20261129_195547_66a0e2.dump",
+  "assinaturaOriginal": "11|24|24|1|2|2|t",
+  "assinaturaRestaurada": "11|24|24|1|2|2|t"
+}

@@ -1,0 +1,64 @@
+{
+  "relacionamentos": [
+    {
+      "tabela": "cidade",
+      "coluna": "estadoid",
+      "referencia": "estado",
+      "colunaReferencia": "id"
+    },
+    {
+      "tabela": "despesa",
+      "coluna": "categoriaid",
+      "referencia": "categoria",
+      "colunaReferencia": "id"
+    },
+    {
+      "tabela": "despesa",
+      "coluna": "viagemid",
+      "referencia": "viagem",
+      "colunaReferencia": "id"
+    },
+    {
+      "tabela": "viagem",
+      "coluna": "cidadeid",
+      "referencia": "cidade",
+      "colunaReferencia": "id"
+    },
+    {
+      "tabela": "viagem",
+      "coluna": "funcionarioid",
+      "referencia": "funcionario",
+      "colunaReferencia": "id"
+    },
+    {
+      "tabela": "viagem",
+      "coluna": "moedaid",
+      "referencia": "moeda",
+      "colunaReferencia": "id"
+    },
+    {
+      "tabela": "viagem",
+      "coluna": "osid_os",
+      "referencia": "os",
+      "colunaReferencia": "id_os"
+    },
+    {
+      "tabela": "viagem",
+      "coluna": "setorid",
+      "referencia": "setor",
+      "colunaReferencia": "id"
+    },
+    {
+      "tabela": "viagem_funcionario",
+      "coluna": "funcionarioid",
+      "referencia": "funcionario",
+      "colunaReferencia": "id"
+    },
+    {
+      "tabela": "viagem_funcionario",
+      "coluna": "viagemid",
+      "referencia": "viagem",
+      "colunaReferencia": "id"
+    }
+  ]
+}

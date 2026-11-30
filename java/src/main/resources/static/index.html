@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Despesas de viagem · ControlTrip</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="app.js?v=2" defer></script>
+</head>
+<body>
+    <header class="topbar"><a class="marca" href="/"><i class="bi bi-briefcase marca-icone" aria-hidden="true"></i>ControlTrip<span>Despesas de viagem</span></a><span class="cabecalho-legenda">Controle de despesas</span></header>
+    <main>
+        <div class="intro"><div><p class="subtitulo">PRESTAÇÃO DE CONTAS</p><h1>Despesas da viagem</h1><p class="introducao">Registre seus gastos e acompanhe cada lançamento.</p></div>
+            <button id="nova" disabled><i class="bi bi-plus-lg" aria-hidden="true"></i>Nova despesa</button></div>
+        <p id="mensagem" role="status" aria-live="polite">Carregando viagens…</p>
+        <section class="painel" aria-label="Selecionar viagem">
+            <div class="titulo-painel"><h2><i class="bi bi-geo-alt" aria-hidden="true"></i>Sua viagem</h2><span id="modo" class="selo">Carregando</span></div>
+            <label for="viagem">Selecione a viagem</label>
+            <select id="viagem" disabled><option value="">Selecione uma viagem</option></select>
+            <div class="viagem-detalhes"><p><i class="bi bi-person" aria-hidden="true"></i><span id="responsavel"></span></p><p><i class="bi bi-check-circle" aria-hidden="true"></i><span id="situacao"></span></p></div>
+            <p class="orientacao"><i class="bi bi-info-circle" aria-hidden="true"></i><span id="regra"></span></p>
+        </section>
+        <section class="painel" aria-label="Lançamentos">
+            <div class="resumo"><div class="resumo-total"><span class="resumo-icone"><i class="bi bi-wallet2" aria-hidden="true"></i></span><div><span>Total lançado</span><strong id="total">R$ 0,00</strong><small id="quantidade">Nenhuma despesa</small></div></div>
+                <button id="exportar" class="secundario" disabled><i class="bi bi-download" aria-hidden="true"></i>Exportar CSV</button></div>
+            <div class="tabela-scroll"><table>
+                <caption class="somente-leitor">Despesas da viagem selecionada</caption>
+                <thead><tr><th scope="col">Data</th><th scope="col">Categoria</th><th scope="col">Observação</th><th scope="col">Pagamento</th><th scope="col" class="numero">Valor</th><th scope="col">Ações</th></tr></thead>
+                <tbody id="despesas"><tr><td colspan="6" class="vazio">Selecione uma viagem para consultar as despesas.</td></tr></tbody>
+            </table></div>
+        </section>
+    </main>
+    <dialog id="cadastro" aria-labelledby="titulo-formulario">
+        <form id="formulario">
+            <h2 id="titulo-formulario">Nova despesa</h2>
+            <p id="viagem-formulario" class="contexto-formulario"></p>
+            <p class="ajuda-formulario">Preencha todos os campos para registrar o gasto.</p>
+            <p id="erro-formulario" role="alert"></p>
+            <div class="campos">
+                <label>Data<input id="data" type="date" required></label>
+                <label>Categoria<select id="categoria" required></select></label>
+                <label>Pagamento<select id="pagamento" required>
+                    <option value="DINHEIRO">Dinheiro</option>
+                    <option value="CARTAO_CORPORATIVO">Cartão corporativo</option>
+                    <option value="REEMBOLSO">Reembolso</option>
+                </select></label>
+                <label>Valor em reais<input id="valor" type="number" min="0.01" max="9999999999999.99" step="0.01" required></label>
+                <div class="largo referencia-comprovante"><label for="anexo">Referência do comprovante</label><input id="anexo" maxlength="255" placeholder="Ex. NF 12345 ou nota-hotel.pdf" aria-describedby="ajuda-comprovante" required><small id="ajuda-comprovante">Somente o nome ou número do comprovante será registrado.</small></div>
+                <label class="largo">Observação<input id="observacao" maxlength="80" placeholder="Ex. Hospedagem durante a visita técnica" required></label>
+            </div>
+            <div class="acoes"><button id="cancelar" type="button" class="secundario">Cancelar</button><button id="salvar" type="submit"><i class="bi bi-check-lg" aria-hidden="true"></i>Salvar despesa</button></div>
+        </form>
+    </dialog>
+    <dialog id="confirmacao" class="dialogo-confirmacao" aria-labelledby="titulo-exclusao" aria-describedby="detalhe-exclusao">
+        <div class="aviso-icone"><i class="bi bi-trash3" aria-hidden="true"></i></div>
+        <h2 id="titulo-exclusao">Excluir despesa?</h2>
+        <p id="detalhe-exclusao"></p>
+        <p class="ajuda-formulario">Confira o lançamento antes de confirmar a exclusão.</p>
+        <div class="acoes"><button id="cancelar-exclusao" type="button" class="secundario" autofocus>Manter despesa</button><button id="confirmar-exclusao" type="button" class="botao-perigo"><i class="bi bi-trash3" aria-hidden="true"></i>Excluir despesa</button></div>
+    </dialog>
+</body>
+</html>

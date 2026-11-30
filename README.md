@@ -1,146 +1,126 @@
-# Sistema de Controle de Viagens Corporativas — ControlTrip
+# ControlTrip
 
-> Trabalho Final A1 — Banco de Dados I | Ciência da Computação | UNOESC São Miguel do Oeste — 2026/01
-> Professor: Roberson Junior Fernandes Alves
+MVP do trabalho integrado de Programação II, Engenharia de Software I e Banco de Dados II da UNOESC São Miguel do Oeste. Consulta viagens cadastradas e permite cadastrar, listar, editar e excluir despesas, calcular o total e exportar CSV.
 
----
+A aplicação usa Java 21, Spring Boot 4.1.1 e JPA/Hibernate, na estrutura Controller → Repository → PostgreSQL. A página usa HTML, CSS e JavaScript, com Bootstrap Icons. A aplicação e o PostgreSQL executam diretamente no Windows.
 
-## Resumo
+## Preparar o ambiente
 
-O **ControlTrip** é um sistema de gerenciamento e controle de deslocamentos corporativos e Relatórios de Despesas de Viagem (RDV). Desenvolvido para facilitar a prestação de contas de colaboradores em trânsito, o sistema modela o fluxo completo de uma viagem corporativa: desde o planejamento inicial vinculado a um projeto (Ordem de Serviço) até o acerto final de contas, com o lançamento de despesas individuais (hospedagem, alimentação, transporte) em diversas moedas e a respectiva conversão cambial.
+Instale Git, JDK 21 e PostgreSQL 18. O Maven Wrapper baixa o Maven e as dependências na primeira execução. Configure `JAVA_HOME` para o seu JDK 21.
 
-A modelagem de dados foi rigorosamente projetada seguindo as regras de normalização até a **Terceira Forma Normal (3FN)**, garantindo a integridade dos dados, ausência de redundâncias e alta rastreabilidade fiscal para auditorias corporativas.
-
----
-
-## Requisitos Funcionais
-
-| ID | Descrição |
-|----|-----------|
-| RF01 | O sistema deve permitir o cadastro de funcionários com nome completo e CPF único. |
-| RF02 | O sistema deve gerenciar os setores organizacionais que respondem como centros de custos. |
-| RF03 | O sistema deve permitir o cadastro geográfico de Estados e Cidades associadas. |
-| RF04 | O sistema deve cadastrar Ordens de Serviço (OS) vinculadas a projetos comerciais ou de infraestrutura. |
-| RF05 | O sistema deve permitir classificar despesas por Categorias contábeis (ex: Alimentação, Hospedagem). |
-| RF06 | O sistema deve gerenciar moedas estrangeiras e suas respectivas taxas de conversão de câmbio para BRL. |
-| RF07 | O sistema deve registrar solicitações de viagem vinculando o funcionário responsável, destino, setor, OS e moeda de acerto. |
-| RF08 | O sistema deve gerenciar o workflow das viagens através dos status: `RASCUNHO`, `PENDENTE`, `APROVADO`, `REJEITADO` e `CONCLUIDO`. |
-| RF09 | O sistema deve registrar múltiplos funcionários que compartilham o mesmo deslocamento (relação N:M). |
-| RF10 | O sistema deve registrar lançamentos individuais de despesas informando valor, data, forma de pagamento, anexo digitalizado e observação. |
-| RF11 | O sistema deve permitir o cálculo automático do custo total acumulado de uma viagem. |
-| RF12 | O sistema deve realizar a conversão cambial dinâmica com base na taxa histórica de conversão registrada para a moeda. |
-| RF13 | O sistema deve emitir relatório consolidado de despesas totais por viagem com conversão de câmbio para BRL. |
-| RF14 | O sistema deve listar as viagens por funcionário e setor para acompanhamento gerencial. |
-| RF15 | O sistema deve gerar relatórios de faturamento e representatividade de custos por categoria de despesa. |
-| RF16 | O sistema deve consolidar o andamento e quantidade de viagens ativas e concluídas agrupadas por Ordem de Serviço (OS). |
-| RF17 | O sistema deve emitir relatório de despesas agrupado mensalmente por período e moeda. |
-
----
-
-## Requisitos Não Funcionais
-
-| ID | Descrição |
-|----|-----------|
-| RNF01 | O banco de dados deve ser implementado no **PostgreSQL** (versão 14 ou superior). |
-| RNF02 | O modelo relacional deve estar normalizado até a **3FN** (Terceira Forma Normal). |
-| RNF03 | Todos os campos obrigatórios e chaves estrangeiras devem ser protegidos com restrições `NOT NULL`. |
-| RNF04 | O CPF de funcionários deve conter exatamente 11 caracteres numéricos, validados via expressão regular (`CHECK`). |
-| RNF05 | Valores de despesas e cotações cambiais devem usar precisão decimal fixa via tipo `NUMERIC`. |
-| RNF06 | A data de término de fechamento da viagem deve ser igual ou superior à data de início da viagem (via `CHECK`). |
-| RNF07 | A data de fechamento do prazo da viagem deve ser igual ou superior à data de criação do registro (via `CHECK`). |
-| RNF08 | Os status de viagens e formas de pagamento permitidas devem ser validados via cláusula `CHECK`. |
-| RNF09 | Exclusões de registros pai críticos (como funcionários e moedas) devem ser impedidas se houver registros filhos vinculados (`RESTRICT`). |
-| RNF10 | Exclusões de viagens devem ser propagadas em cascata (`CASCADE`) para limpar os dados de despesas e tabelas associativas relacionadas. |
-| RNF11 | Índices de performance devem ser aplicados a chaves estrangeiras, colunas de status e campos de busca por período para otimização de junções. |
-
----
-
-## Diagrama Entidade-Relacionamento
-
-![Diagrama Entidade-Relacionamento — ControlTrip](docs/diagrama-er.png)
-
-> O modelo lógico relacional detalhado com justificativas de normalização está em [`docs/diagrama-relacional.md`](docs/diagrama-relacional.md).
-
----
-
-## Tecnologias Utilizadas
-
-| Tecnologia | Finalidade |
-|------------|------------|
-| PostgreSQL 16 | Sistema Gerenciador de Banco de Dados (SGBD) |
-| SQL (DDL / DML) | Criação do esquema físico, chaves, índices, dados de teste e consultas agregadas |
-| Git / GitHub | Controle de versão e versionamento do repositório acadêmico |
-
----
-
-## Estrutura do Repositório
-
-```text
-ControlTrip/
-├── docs/
-│   ├── diagrama-er.png          # Diagrama Entidade-Relacionamento visual
-│   ├── diagrama-relacional.md   # Modelo lógico, relações e normalização
-│   └── dicionario-de-dados.md   # Dicionário de dados completo das 10 tabelas
-└── sql/
-    ├── 01_create_database.sql   # Criação física do banco de dados
-    ├── 02_create_tables.sql     # Criação de tabelas, chaves e constraints
-    ├── 03_indexes.sql           # Criação de índices de busca e performance
-    ├── 04_dados_exemplo.sql     # Dados fictícios para simulação de relatórios
-    └── 05_consultas.sql         # 5 relatórios de consultas de negócios exigidas
+```powershell
+git clone https://github.com/SimoneAparecidaTP/ControlTrip.git
+Set-Location -LiteralPath '.\ControlTrip'
+.\scripts\Preparar-Banco.ps1
+.\scripts\Configurar-Acessos.ps1
+.\scripts\Iniciar-Aplicacao.ps1
 ```
 
----
+Se o MVP estiver em uma branch de desenvolvimento, selecione essa branch antes da preparação. Se o Windows bloquear os scripts, habilite a execução apenas na janela atual:
 
-## Como Executar os Scripts
-
-Certifique-se de possuir o PostgreSQL instalado localmente e o terminal (`psql`) configurado.
-
-```bash
-# 1. Criação do Banco de Dados
-psql -U postgres -f sql/01_create_database.sql
-
-# 2. Criação das Tabelas e Constraints (no banco controltrip)
-psql -U postgres -d controltrip -f sql/02_create_tables.sql
-
-# 3. Criação dos Índices de Performance
-psql -U postgres -d controltrip -f sql/03_indexes.sql
-
-# 4. Inserção de Dados Fictícios de Exemplo
-psql -U postgres -d controltrip -f sql/04_dados_exemplo.sql
-
-# 5. Execução dos Relatórios Financeiros e Gerenciais
-psql -U postgres -d controltrip -f sql/05_consultas.sql
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
 
----
+Abra [http://127.0.0.1:8081](http://127.0.0.1:8081). `Ctrl+C` encerra a aplicação Java.
 
-## Desenvolvedores
+O script cria `.env` a partir de `.env.example`, gera uma senha de administrador local e inicializa uma base própria em `.postgres/data`. O PostgreSQL escuta somente em `127.0.0.1:5433`. Os dados desse diretório não entram no Git. O serviço global do PostgreSQL instalado no Windows não é necessário para essa execução.
 
-<table>
-  <tr>
-    <td align="center">
-      <img src="https://github.com/Arthur-AHC.png" width="100"><br/>
-      <strong>Arthur Huf Coliselli</strong><br/>
-      Matrícula: 446863
-    </td>
-    <td align="center">
-      <img src="https://github.com/brunohjandt.png" width="100"><br/>
-      <strong>Bruno Jandt</strong><br/>
-      Matrícula: 448409
-    </td>
-    <td align="center">
-      <img src="https://github.com/RafaelHammesFeil.png" width="100"><br/>
-      <strong>Rafael Hammes Feil</strong><br/>
-      Matrícula: 373989
-    </td>
-    <td align="center">
-      <img src="https://github.com/SimoneAparecidaTP.png" width="100"><br/>
-      <strong>Simone A. Trombini Perosso</strong><br/>
-      Matrícula: 350375
-    </td>
-  </tr>
-</table>
+`Preparar-Banco.ps1` cria o banco e carrega tabelas, dados fictícios, view, auditoria, procedures e papéis. `Configurar-Acessos.ps1` cria os logins da aplicação e de consulta e guarda as senhas no `.env`. Cada integrante tem uma base local independente.
 
----
+Se os executáveis do PostgreSQL não estiverem no PATH, configure `POSTGRES_BIN` no `.env`, apontando para a pasta `bin` da instalação. `POSTGRES_PORT` permite escolher outra porta antes da primeira inicialização. Não altere a senha ou o nome do administrador no `.env` depois de criar a base sem atualizar o login correspondente no PostgreSQL.
 
-*Disciplina: Banco de Dados I — Ciência da Computação — UNOESC São Miguel do Oeste — 2026/01*
+## Retomar e parar
+
+No Windows, dê dois cliques em `Iniciar-ControlTrip.cmd`, na raiz do projeto. Mantenha a janela aberta enquanto usa o sistema; as mensagens de inicialização e eventuais erros aparecem nela.
+
+Para iniciar pelo PowerShell:
+
+```powershell
+.\scripts\Iniciar-Aplicacao.ps1
+```
+
+Esse comando inicia também o banco local. Para iniciar ou parar apenas o PostgreSQL:
+
+```powershell
+.\scripts\Iniciar-Banco.ps1
+.\scripts\Parar-Banco.ps1
+```
+
+Parar o banco preserva os dados. Encerre a aplicação antes de parar o PostgreSQL.
+
+| Serviço | Endereço padrão |
+| --- | --- |
+| Página e API | `http://127.0.0.1:8081` |
+| PostgreSQL / DBeaver | `127.0.0.1:5433`, banco `controltrip` |
+| JavaDoc gerado | `java/target/reports/apidocs/index.html` |
+
+No Eclipse, importe `java/pom.xml` como projeto Maven e use JDK 21. Para executar a classe `Application` pela IDE, configure `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD` conforme o `.env`; a IDE não lê esse arquivo automaticamente. A URL padrão é `jdbc:postgresql://127.0.0.1:5433/controltrip`, com usuário `controltrip_app`. Para escolher outra porta, use `scripts/Iniciar-Aplicacao.ps1 -Porta 8082`. Pela IDE, a variável `SERVER_PORT` também permite configurar a porta HTTP.
+
+## Demonstrar o CRUD
+
+Selecione uma viagem aprovada de demonstração em BRL. Confira os lançamentos existentes antes do ensaio. Em uma viagem vazia:
+
+1. Cadastre Hospedagem de R$ 120,00 e Alimentação de R$ 80,00.
+2. Edite Alimentação para R$ 85,00 e confira o total de R$ 205,00.
+3. Cadastre e exclua uma despesa temporária, conferindo a confirmação e o total.
+4. Exporte o CSV e abra em uma planilha.
+5. Reinicie a aplicação e confira a persistência.
+
+A escrita exige viagem **APROVADO** em **BRL**. A referência do comprovante é textual, sem upload. Viagens de outros estados e moedas permitem consulta e exportação. O MVP não implementa login na página, cadastro de viagens nem o fluxo completo de aprovação.
+
+Os ícones são carregados por CDN; os textos dos botões permanecem disponíveis sem eles.
+
+## Organização
+
+| Pasta | Conteúdo |
+| --- | --- |
+| `java/` | Aplicação, interface e testes. |
+| `scripts/` | Banco local, preparação, logins, execução, backup e testes. |
+| `sql/init/` | Esquema, dados e recursos do MVP. |
+| `sql/relatorios.sql` | Cinco consultas com JOIN e/ou agregação. |
+| `docs/` | Especificação, modelo, dicionário, políticas, backup e testes. |
+| `docs/uml/` | Diagramas nativos `.vpp`, imagens e roteiros PlantUML. |
+
+Leia o [índice da documentação](docs/README.md). O `.vpp` abre no Visual Paradigm Desktop. O ER nele contido ainda é legado; o SQL e o dicionário descrevem as 11 tabelas atuais. O enunciado e os materiais de aula ficam no portal das disciplinas.
+
+## Backup e migração
+
+Com o banco funcionando e sem gravações durante a conferência:
+
+```powershell
+.\scripts\Backup-Restore.ps1
+```
+
+O script salva um dump em `backups/` e testa a restauração em outro banco, sem substituir o original. Para carregar um dump em uma base nova e vazia:
+
+```powershell
+.\scripts\Preparar-Banco.ps1 -BackupPath '.\backups\seu-backup.dump'
+.\scripts\Configurar-Acessos.ps1
+```
+
+A restauração é recusada se o banco já possui tabelas. Um dump contém os dados da data em que foi gerado; alterações posteriores não são recuperadas por ele.
+
+## Testes e JavaDoc
+
+Na pasta `java/`:
+
+```powershell
+.\mvnw.cmd test
+.\mvnw.cmd package
+.\mvnw.cmd org.apache.maven.plugins:maven-javadoc-plugin:3.12.0:javadoc
+```
+
+Para o roteiro completo, com banco e logins preparados, na raiz:
+
+```powershell
+.\scripts\Verificar-Entrega.ps1
+```
+
+Esse roteiro constrói o JAR, testa backup/restore, executa o aceite SQL e os testes de integração em uma base restaurada separada, reinicia o JAR e gera JavaDoc. Consulte [os resultados e condições dos testes](docs/verificacao-mvp.md).
+
+## Trabalho em equipe
+
+Revisem as alterações em branches antes de integrar. Versionem código, SQL, documentação acadêmica e diagramas. Não versionem `.env`, `.postgres/`, `target/`, backups ou logs. A entrega ainda requer revisar o ER, montar o artigo no modelo da UNOESC e preparar os slides e o ensaio.
+
+O projeto evolui o [ControlTrip](https://github.com/SimoneAparecidaTP/ControlTrip). A organização segue o [exemplo do professor](https://github.com/robersonjfa/bd2-exemplo-hotel).

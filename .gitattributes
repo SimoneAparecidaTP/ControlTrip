@@ -1,0 +1,21 @@
+* text=auto
+*.java text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.sql text eol=lf
+*.xml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.puml text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+java/mvnw text eol=lf
+*.vpp binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+*.csv -text
