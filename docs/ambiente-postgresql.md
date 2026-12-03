@@ -10,7 +10,7 @@ O projeto usa os executáveis do PostgreSQL 18 instalados no Windows. Os scripts
 .\scripts\Iniciar-Aplicacao.ps1
 ```
 
-`Preparar-Banco.ps1` inicializa o cluster, cria o banco `controltrip` e executa os scripts de `sql/init/` na ordem. Se o banco já contém as tabelas do ControlTrip, reaplica somente os complementos do MVP. A carga inicial não é repetida em um banco preenchido.
+`Preparar-Banco.ps1` inicializa o cluster, cria o banco `controltrip` e executa os scripts de `sql/` na ordem. Se o banco já contém as tabelas do ControlTrip, reaplica somente os complementos do MVP. A carga inicial não é repetida em um banco preenchido.
 
 O `.env` é criado automaticamente com uma senha local. Se necessário, configure `POSTGRES_BIN` com o caminho da pasta `bin` do PostgreSQL, por exemplo `C:\Program Files\PostgreSQL\18\bin`. O administrador local vem de `POSTGRES_USER`; a aplicação usa o login restrito `controltrip_app`.
 

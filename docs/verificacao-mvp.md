@@ -75,6 +75,28 @@ Para uma verificação apenas de procedures e regras, consulte `sql/verificar-mv
 
 ## Documentação e pendências
 
-O arquivo `docs/uml/ControlTrip_MVP.vpp` contém cinco diagramas UML nativos, com imagens em `docs/uml/imagens/`. O diagrama de estados descreve uma evolução planejada; a sequência contém o fluxo principal. O ER preservado nesse arquivo é legado e ainda precisa incorporar `auditoria_despesa` e ser revisado para a apresentação.
+O arquivo `docs/uml/ControlTrip_MVP.vpp` contém cinco diagramas UML nativos, com imagens em `docs/uml/imagens/`. O diagrama de estados descreve uma evolução planejada; a sequência contém o fluxo principal. O [ER atual](diagrama-relacional.md) está disponível em PNG, PDF, SVG e Mermaid. O ER dentro do `.vpp` ainda é legado e precisa ser sincronizado.
 
-A entrega acadêmica ainda requer o artigo no modelo da UNOESC, autoria, slides, ensaio de todos os integrantes e a revisão final do diagrama ER. Resultados históricos aprovados não encerram essas atividades.
+A entrega acadêmica ainda requer o artigo no modelo da UNOESC, autoria, slides, ensaio de todos os integrantes e a sincronização do ER no Visual Paradigm. Resultados históricos aprovados não encerram essas atividades.
+
+## Conferência do ER atualizado
+
+As exportações de `diagrama-er` representam o catálogo versionado em `evidencias/esquema-banco.json` e `evidencias/relacionamentos.json`: 11 tabelas, 48 colunas, 11 chaves primárias (12 colunas, devido à chave composta), 10 FKs e 46 campos NOT NULL. Os únicos campos opcionais são `auditoria_despesa.antes` e `auditoria_despesa.depois`.
+
+A imagem mantém os nomes e tipos do SQL, inclusive `data_termino_fechamento`, a unicidade composta de `cidade` e a associação N:N em `viagem_funcionario`. A auditoria aparece sem relacionamento de FK e a view não é contada como tabela.
+
+Essa conferência é documental, baseada nos catálogos já extraídos. Os resultados de execução do sistema continuam sendo os registros datados nas seções anteriores.
+
+## Revisão para a apresentação — 01/12/2026
+
+O JAR foi reconstruído com Maven `package`, os cinco testes unitários passaram e o objetivo de JavaDoc terminou sem avisos. As evidências históricas de integração HTTP e backup do banco de trabalho foram preservadas com suas datas.
+
+Os slides e o roteiro estão em `docs/apresentacao/`. A consulta por responsável/setor exige SELECT em `setor` nos grupos operador e consulta; esse privilégio foi incluído em `07_papeis.sql`. O banco existente precisa receber novamente esse script para aplicar a correção.
+
+A validação dinâmica da permissão nova ainda está pendente: o `initdb` do servidor isolado excedeu 45 segundos na inicialização. A revisão estática confirmou que os objetos usados pelas cinco consultas constam dos GRANTs corrigidos. O teste não alterou a base do grupo. A evidência desta revisão está em `evidencias/revisao-entrega.json`; não deve ser confundida com o aceite HTTP histórico.
+
+## Padronização e conferência — 02/12/2026
+
+A organização foi alinhada à main e ao exemplo do professor: `java/`, `sql/`, `docs/`, documentos canônicos e SQLs de 01 a 07. Os SQLs originais de tabelas, índices e dados de exemplo foram preservados byte a byte. As consultas históricas ficaram em `sql/legado/` e os cinco relatórios do MVP em `sql/05_consultas.sql`. Os caminhos de preparo e do teste de integração foram atualizados.
+
+Depois da reorganização, Maven `package` foi aprovado em 02/12, com cinco testes unitários sem falhas e JAR reconstruído. A sintaxe dos scripts PowerShell e os links locais foram conferidos. Não houve novo aceite HTTP ou teste dinâmico de PostgreSQL nesta etapa.

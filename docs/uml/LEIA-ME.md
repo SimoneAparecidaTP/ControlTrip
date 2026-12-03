@@ -9,9 +9,15 @@ Abra `ControlTrip_MVP.vpp` no Visual Paradigm 18.0 Community Edition. Os diagram
 | UML 03 - Atividades - Registrar despesa | Cadastro com validação, correção dos campos, gravação, auditoria, sucesso e falhas. |
 | UML 04 - Estados da viagem - Evolucao planejada | Ciclo completo projetado. As transições de estado não são executadas pelo MVP. |
 | UML 05 - Sequencia - UC05 fluxo principal | Cenário de sucesso, com as chamadas entre colaborador, página, controller, repository e PostgreSQL. As alternativas estão na nota e no diagrama de atividades. |
-| Entity Relationship Diagram1 | Diagrama legado que já estava no projeto aberto. Foi preservado como referência histórica e pode conter diferenças em relação ao SQL atual. |
+| Entity Relationship Diagram1 | ER legado de dez tabelas, preservado no `.vpp`. Para o esquema atual, utilize o [ER de 11 tabelas](../diagrama-relacional.md). |
 
-As imagens em `imagens/` foram exportadas pelo próprio Visual Paradigm. A identificação da Community Edition foi mantida na exportação.
+## Diagrama ER atualizado
+
+O [PNG](../diagrama-er.png), o [PDF vetorial](../diagrama-er.pdf), o [SVG](../diagrama-er.svg) e a [fonte Mermaid](../diagrama-er.mmd) representam o esquema atual: 11 tabelas, 48 campos e 10 FKs, com PK, FK, NOT NULL e cardinalidades. Esses arquivos foram construídos a partir do catálogo do PostgreSQL e substituem a imagem ER antiga na documentação. O ER nativo dentro de `ControlTrip_MVP.vpp` ainda não foi sincronizado com essas exportações.
+
+## Diagramas UML nativos
+
+As imagens UML em `imagens/` foram exportadas pelo próprio Visual Paradigm. A identificação da Community Edition foi mantida na exportação.
 
 O recorte segue os conteúdos das aulas 05 a 08 de Engenharia de Software: ator e casos de uso; mensagens e linhas de vida; decisões, guardas e estados; classes, visibilidade, associações, multiplicidades, interfaces e generalização. O código Java usa Controller → Repository → PostgreSQL, sem uma camada Service adicional.
 

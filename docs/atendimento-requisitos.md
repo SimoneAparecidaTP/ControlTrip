@@ -1,65 +1,118 @@
 # Atendimento aos requisitos do trabalho integrado
 
-Conferência de 29/11/2026, considerando o enunciado do Trabalho Final Integrado e o recorte de MVP descrito na especificação. A execução do sistema e a conclusão da entrega acadêmica são verificações distintas.
-
-## Estrutura estudada em Programação II
-
-O backend mantém os pacotes `model`, `repository` e `controller`, com `@Entity`, relacionamentos JPA, `JpaRepository`, `@RestController`, `@RequestBody` e `ResponseEntity`, conforme a Parte 10a de Spring Boot API. A persistência usa Java 21 e PostgreSQL, conteúdos da Parte 9. A exportação usa OpenCSV, estudado na Parte 6.
-
-O fluxo é página → controller → repository → PostgreSQL. As validações do recorte estão nas entidades e no controller, complementadas pelas restrições e gatilhos do banco.
-
-| Conceito | Aplicação no código |
-| --- | --- |
-| Encapsulamento | Atributos privados, getters, setters e operações `validar()` e `atualizar()` em `Despesa`. |
-| Herança | `RelatorioParaApi` e `RelatorioCsv` estendem `RelatorioDespesas<T>`. |
-| Polimorfismo | O controller usa referências do tipo base; `gerar()` chama `formatar()`, sobrescrito nas subclasses. |
-| Classe abstrata e sobrescrita | `RelatorioDespesas<T>` define o comportamento comum e a operação abstrata `formatar()`, conforme as Partes 2e e 2f. |
-| Interfaces | Repositories estendem as interfaces do Spring Data. |
-| Enumeração | `Pagamento` representa as formas de pagamento permitidas pelo banco. |
-
-A hierarquia de relatórios tem a estrutura de Template Method: o algoritmo de consulta e preparação é fixo em `gerar()`, e a formatação varia por sobrescrita. Esse é um padrão comportamental. O MVP não implementa explicitamente Factory Method, Adapter ou Observer, estudados no artigo de padrões. O enunciado do trabalho integrado exige os conceitos de POO; não exige esses padrões específicos.
+Conferência de **02/12/2026**, comparando as orientações do portal das três disciplinas com o repositório atual. A equipe confirmou que os professores aprovaram o recorte de **MVP de CRUD de despesas**. As funções futuras do produto não são apresentadas como implementadas.
 
 ## Programação II
 
-| Critério | Situação | Evidência ou pendência |
+| Critério | Situação | Evidência ou ação |
 | --- | --- | --- |
-| 1. Implementação | Atendido no MVP | CRUD de despesas, consulta de viagens, total e CSV. O sistema completo de viagens permanece como evolução. |
-| 2. Encapsulamento, herança e polimorfismo | Implementados | Entidades e hierarquia de relatórios descritas acima. |
-| 3. JavaDoc | Implementado | HTML gerado sem avisos de documentação após a revisão de construtores, constantes e contratos. |
-| 4. Legibilidade e convenções Java | Implementado, sujeito à avaliação | Pacotes, classes, métodos e responsabilidades organizados conforme o exemplo de aula. |
-| 5. Persistência | Atendido | PostgreSQL/JPA; integração confere os dados após reiniciar o JAR. |
-| 6. Funcionalidades adicionais | Atendido | CSV, totais, auditoria e validações do recorte. |
-| 7. GitHub | Pendente de publicação | O código atual precisa ser commitado e disponibilizado no repositório do grupo. |
-| 8. Apresentação oral | Pendente | Preparação, ensaio e apresentação de cada integrante. |
-| 9. Autoavaliação | Individual | Cada integrante deve preencher conforme a orientação da disciplina. |
-| 10. Avaliação dos colegas | Individual | Depende da avaliação feita pela equipe. |
+| 1. Implementação do projeto proposto | Implementado no recorte aprovado | Cadastro, listagem, edição, exclusão, totais e CSV de despesas em viagens existentes. |
+| 2. Encapsulamento, herança e polimorfismo | Implementados | Atributos privados de `Despesa`; `RelatorioParaApi` e `RelatorioCsv` herdam de `RelatorioDespesas<T>` e sobrescrevem `formatar()`. |
+| 3. JavaDoc | Disponível | Documentação das classes e operações; geração verificada sem avisos na revisão técnica. |
+| 4. Legibilidade e convenções Java | Organizado conforme a aula | Pacotes `model`, `controller`, `repository` e `relatorio`; clareza final sujeita à avaliação docente. |
+| 5. Persistência | Implementada e com evidência | PostgreSQL/JPA; aceite de 29/11 confere os dados após reiniciar o JAR. |
+| 6. Recursos adicionais | Implementados | CSV, totais, auditoria e validações do recorte. |
+| 7. GitHub | Publicação parcial | MVP publicado em `mvp-integrado-20261129-211502`, commit `2c92ec8`. A revisão atual precisa de novo commit/push. |
+| 8. Apresentação oral | Material preparado | Nove slides principais, três apoios ER e roteiro para quatro integrantes. Ensaiar e apresentar em 03/12. |
+| 9. Autoavaliação | Entrega individual | Enviar nota e justificativa no portal até 02/12. |
+| 10. Avaliação dos colegas | Entrega individual | Cada integrante deve enviar as notas justificadas dos colegas até 02/12. |
 
-Os cinco testes unitários e as 46 conferências de integração registrados nas evidências são apoio técnico; não substituem a avaliação individual ou a conferência do professor.
+A hierarquia de relatórios tem estrutura de Template Method. O enunciado não exige implementação explícita de Factory Method, Adapter ou Observer. Esses padrões não são declarados como recursos do MVP.
 
 ## Engenharia de Software I
 
-| Exigência | Situação |
-| --- | --- |
-| Casos de uso, sequência, atividades, estados e classes | Os cinco diagramas nativos estão no `.vpp`, com imagens exportadas. Falta a revisão final entre diagramas, requisitos e código. |
-| Coerência do recorte | O diagrama de estados representa o ciclo completo planejado. O diagrama de sequência mostra o fluxo principal; os desvios estão na especificação e no diagrama de atividades. |
-| Metodologia de planejamento | O Kanban está descrito na especificação. Ainda é necessário registrar o uso real pelo grupo, com tarefas, responsáveis, andamento e evidência da revisão. |
-| Git/GitHub e apresentação | Publicação e apresentação ainda precisam ser concluídas. |
+| Critério | Situação | Evidência ou ação |
+| --- | --- | --- |
+| Casos de uso a partir dos requisitos | Disponível | [Especificação](especificacao-mvp.md), rastreabilidade e diagrama nativo. |
+| Sequência | Disponível com recorte | Fluxo principal do UC05; alternativas na especificação e nas atividades. |
+| Atividades | Disponível | Cadastro, validação, gravação, auditoria e falhas. |
+| Estados | Disponível como evolução planejada | O ciclo de estados foi projetado; as transições completas não são executadas pelo MVP. |
+| Classes | Disponível | Entidades, controller, repositories e hierarquia de relatórios. |
+| Metodologia de planejamento | Em acompanhamento | [Quadro documental](planejamento.md) iniciado em 02/12. A equipe precisa atualizar responsáveis, revisão e evidências de uso. |
+| Git/GitHub | Publicação parcial | Código do MVP publicado; atualização da documentação e dos artefatos ainda local. |
+| Apresentação oral | Individual | Apresentação de 03/12 no Laboratório Verde, conforme a página da aula. |
+
+Os cinco UMLs estão em `uml/ControlTrip_MVP.vpp` e nas imagens exportadas. O ER dentro do `.vpp` permanece legado; o modelo de banco atual é o [ER em PDF](diagrama-er.pdf), PNG e SVG. A exigência de banco solicita um diagrama legível; não determina a extensão `.vpp` para o ER.
+
+Em 19/11 também houve uma atividade parcial de Engenharia: vídeo com a tela e pelo menos um estudante com a câmera ligada, explicando a modelagem, publicado em ferramenta de vídeo e apresentado por link no fórum com os nomes dos integrantes. A confirmação dessa entrega deve ser feita pelo grupo; essa atividade não deve ser confundida com o roteiro de slides da apresentação final.
 
 ## Banco de Dados II
 
-| Exigência | Situação |
+| Critério | Situação | Evidência ou ação |
+| --- | --- | --- |
+| Modelo lógico e normalização | Disponível | [Modelo atual](diagrama-relacional.md), 11 tabelas, 48 campos, 10 FKs e justificativas de normalização. |
+| Relatórios com junções e views | Implementados no MVP | Cinco consultas em `sql/05_consultas.sql`, baseadas na view com JOINs e em agregações. |
+| Criação, índices e constraints | Disponível | Sequência principal `sql/01` a `sql/07`. |
+| Usuários, grupos e privilégios | Implementados; correção a validar | Operador e consulta possuem evidências de autenticação/acesso. O SELECT novo em `setor` precisa ser reaplicado e testado na base existente. |
+| Dois ou mais gatilhos | Implementados | `tg_validar_despesa_mvp` e `tg_auditar_despesa`. |
+| Dois procedimentos armazenados | Implementados | `sp_registrar_despesa` e `sp_corrigir_despesa`, demonstrados no aceite SQL. A API usa JPA. |
+| Backup e restore | Disponível com evidência | Script de dump e restauração em outra base; registro aprovado de 29/11. |
+| README | Conteúdo reunido; formato a conferir | Oito itens técnicos do enunciado reunidos no README e nos documentos ligados. O formato deve ser conferido com o modelo UNOESC. |
+| Apresentação oral | Material preparado | Relatórios, ER, decisões, CRUD e validações previstos nos slides. A execução é individual. |
+
+## Relação com o exemplo do professor
+
+A organização adota um meio-termo entre a main do ControlTrip e o [exemplo de Banco de Dados II](https://github.com/robersonjfa/bd2-exemplo-hotel). A main orienta a identidade, autoria e estrutura acadêmica do README. O exemplo orienta as pastas e os componentes da entrega integrada. A implementação Java conserva os conteúdos de Programação II.
+
+| Aspecto | Exemplo do professor | ControlTrip |
+| --- | --- | --- |
+| Organização | java/, sql/ e docs/ | Mesmas pastas, com scripts PowerShell de apoio no Windows. |
+| README | Resumo, requisitos, ER, tecnologias, execução e desenvolvedores | Mesma organização acadêmica, com telas, resultados, planejamento e conclusões. |
+| Java | Java 17, JDBC, DAO e service | Java 21, Spring/JPA, model, controller e repository, conforme a aula. |
+| POO | Herança de Pessoa e interface Auditavel | Hierarquia abstrata de relatórios, sobrescrita de formatar() e encapsulamento de entidades. |
+| Interface | Menu de console | Navegador com HTML, CSS e JavaScript. |
+| Recursos SQL | Views, perfis, triggers e procedures em arquivos próprios | Uma view, dois perfis, dois gatilhos e duas procedures; recursos agrupados no SQL 06 e privilégios no SQL 07. |
+| Uso de procedures | Service delega as transições ao banco | Procedures demonstradas no aceite SQL; a API grava com JPA e os gatilhos mantêm as regras. |
+| Exclusão | Exemplo hoteleiro restringe DELETE nas transações | O operador exclui despesas do CRUD aprovado; a auditoria preserva o evento. |
+| Backup | Script bash com pg_dump/restore | PowerShell com dump e conferência da restauração em outra base. |
+| UML | Diagramas em Markdown/Mermaid | Cinco UMLs nativos no Visual Paradigm, com PNGs; ER atual em PNG/PDF/SVG/Mermaid. |
+
+As escolhas do domínio hoteleiro não são repetidas como exigências universais. O enunciado integrado exige os recursos e os conceitos; a equipe confirmou a aprovação do recorte de CRUD de despesas.
+
+No preparo, o script executa tabelas, índices e dados e depois aplica os recursos do MVP e os papéis. O arquivo 05 contém os relatórios e deve ser executado depois da preparação, pois utiliza a view criada pelo arquivo 06.
+
+## Artigo no README
+
+O enunciado e a página de Banco de Dados II pedem um artigo no formato UNOESC, **publicado no README do GitHub em Markdown**. Não foi encontrada exigência de um arquivo Word/PDF separado como entrega obrigatória. A análise anterior que tratava a ausência desse arquivo separado como pendência foi corrigida.
+
+| Conteúdo exigido | Local atual |
 | --- | --- |
-| Modelo relacional e normalização | Modelo textual e dicionário atuais disponíveis. O ER legado do `.vpp` ainda precisa incluir `auditoria_despesa` e mostrar PK, FK, cardinalidades e NOT NULL de forma legível. |
-| Relatórios com JOIN e views | Cinco consultas em `sql/relatorios.sql`, baseadas na view com junções e em agregações. Outros relatórios previstos para o produto completo não estão automaticamente cobertos por essas cinco consultas. |
-| Scripts, índices e constraints | Disponíveis em `sql/init/`, com preparação pelo script local. |
-| Usuários, grupos e privilégios | Operador e consulta configurados e testados. São logins do banco; não há login na página. |
-| Dois gatilhos | Validação de despesas e auditoria implementadas e testadas. |
-| Duas procedures | Registro e correção de despesas implementados e demonstrados no aceite SQL. O CRUD da API utiliza JPA. |
-| Backup/restore | Dump local gerado e restaurado em banco separado, com comparação aprovada. |
-| README e apresentação | O README atual é um guia de execução; falta organizar a entrega acadêmica e a apresentação. |
+| Telas do sistema | Seção de telas no README e captura de ensaio em `imagens/`. |
+| Scripts de criação | Sequência numerada em `sql/`, ligada no README. |
+| Modelo relacional | ER no README e [modelo detalhado](diagrama-relacional.md). |
+| Diagramas UML | Cinco imagens no README e projeto nativo. |
+| SELECTs dos relatórios | Código das cinco consultas no README e em `sql/05_consultas.sql`. |
+| Dicionário de dados | [Dicionário das 11 tabelas](dicionario-de-dados.md). |
+| Modelo de negócio | Resumo, introdução e escopo no README. |
+| Conclusões | Seção de resultados e conclusões no README. |
 
-## Entrega acadêmica comum
+O README foi reorganizado com base na `main`: resumo, requisitos funcionais e não funcionais, ER, tecnologias, estrutura, execução e desenvolvedores. Foram acrescentados os elementos do trabalho integrado, preservando a documentação anterior em `legado/`.
 
-O enunciado exige artigo no modelo da UNOESC e entrega no README em Markdown. É necessário organizar telas, scripts da base, modelo relacional, UML, consultas dos relatórios, dicionário, descrição do negócio e conclusões. Ter esses arquivos em pastas separadas ainda não equivale a concluir o artigo.
+O modelo TCC em DOCX e o PDF de normas ABNT foram identificados no portal. Não foi possível concluir a leitura integral desses dois anexos nesta consulta. Portanto, o formato exato do modelo não é declarado como atendido integralmente.
 
-Para a apresentação, faltam os slides, a divisão das falas, o ensaio cronometrado e o plano B da demonstração. A existência dos diagramas e do CRUD não encerra essas atividades.
+## Prazos confirmados no portal
+
+| Item | Data | Ação |
+| --- | --- | --- |
+| Compartilhar o repositório com a professora `otiliadb` | 02/12/2026 | Conferir convite e acesso na conta proprietária. Não foi possível confirmar essa permissão pela conexão GitHub disponível. |
+| Autoavaliação e notas justificadas dos colegas | 02/12/2026 | Cada integrante envia pela tarefa do portal. O aviso informa que a ausência da nota resulta em zero naquele critério. |
+| Apresentação final | 03/12/2026 | Ensaiar dez minutos; todos os quatro integrantes falam. |
+
+## Evidências e limites da conferência
+
+- Revisão técnica anterior: cinco testes unitários aprovados, JAR reconstruído e JavaDoc sem avisos. As datas estão nos registros correspondentes.
+- Integração HTTP: último aceite completo registrado em 29/11/2026, com 46 conferências e duas inicializações do JAR.
+- ER: conferido contra o catálogo versionado, com 46 campos NOT NULL e dois opcionais em auditoria.
+- SQL: a permissão de SELECT em `setor` foi corrigida no arquivo. O teste dinâmico separado não iniciou; a conferência dessa correção permaneceu estática.
+- As alterações atuais ainda precisam ser publicadas. O remoto consultado em 02/12 continuava em `2c92ec8` na branch do MVP.
+
+## Fontes consultadas
+
+- [Programação II — Trabalho final, prazos e critérios](https://on.unoesc.edu.br/course/section.php?id=143287).
+- [Tarefa de autoavaliação e avaliação dos colegas](https://on.unoesc.edu.br/mod/assign/view.php?id=154382).
+- [Banco de Dados II — Trabalho Final Integrado](https://on.unoesc.edu.br/course/section.php?id=187652).
+- [Enunciado completo disponibilizado em PDF](https://on.unoesc.edu.br/mod/resource/view.php?id=120414), com cópia local de duas páginas utilizada na conferência.
+- [Engenharia de Software I — Aula de 03/12](https://on.unoesc.edu.br/course/section.php?id=143241).
+- [Engenharia de Software I — Atividade parcial de 19/11](https://on.unoesc.edu.br/course/section.php?id=143239).
+
+O conjunto técnico atende ao recorte de MVP aprovado informado pela equipe. A conclusão da entrega depende também da publicação, da conferência do artigo, do acompanhamento do planejamento e das atividades individuais; não há garantia de pontuação integral.

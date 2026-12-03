@@ -1,40 +1,35 @@
 # Documentação do ControlTrip
 
-Este índice separa o funcionamento do MVP das partes planejadas para a entrega acadêmica.
-
-| Ordem de leitura | Documento | Para que serve |
+| Ordem | Documento | Conteúdo |
 | --- | --- | --- |
-| 1 | [Guia de execução](../README.md) | Preparar o ambiente e executar a aplicação. |
-| 2 | [Especificação do MVP](especificacao-mvp.md) | Entender requisitos, escopo, UC05 e alternativas. |
-| 3 | [Modelo relacional](modelo-relacional.md) | Entender as 11 tabelas, chaves e normalização. |
-| 4 | [Dicionário de dados](dicionario-dados.md) | Conferir tipos, nulidade e restrições do banco. |
-| 5 | [Diagramas UML](uml/LEIA-ME.md) | Abrir o `.vpp` e interpretar o recorte de cada diagrama. |
-| 6 | [PostgreSQL local](ambiente-postgresql.md) | Conferir conexão e preparação do banco. |
-| 6a | [Políticas de acesso](politicas-de-acesso.md) | Entender operador, consulta e a proteção da auditoria. |
-| 6b | [Backup e restauração](backup-restore.md) | Gerar o dump e conferir um banco restaurado separado. |
-| 7 | [Verificação do MVP](verificacao-mvp.md) | Consultar resultados históricos e limites dos testes. |
-| 8 | [Atendimento aos requisitos](atendimento-requisitos.md) | Relacionar os critérios das disciplinas ao código e às pendências. |
+| 1 | [README do projeto](../README.md) | Artigo em Markdown, requisitos, modelagem, execução e autoria. |
+| 2 | [Especificação do MVP](especificacao-mvp.md) | Escopo aprovado, casos de uso e alternativas. |
+| 3 | [Modelo relacional](diagrama-relacional.md) | ER, chaves, relações e normalização das 11 tabelas. |
+| 4 | [Dicionário de dados](dicionario-de-dados.md) | 48 campos, tipos, nulidade e constraints. |
+| 5 | [Diagramas UML](uml/LEIA-ME.md) | Cinco diagramas nativos e respectivos recortes. |
+| 6 | [Planejamento](planejamento.md) | Quadro documental de acompanhamento da reta final. |
+| 7 | [PostgreSQL local](ambiente-postgresql.md) | Preparação, conexão e execução. |
+| 8 | [Políticas de acesso](politicas-de-acesso.md) | Logins, grupos e privilégios. |
+| 9 | [Backup e restauração](backup-restore.md) | Dump e verificação em base separada. |
+| 10 | [Verificação técnica](verificacao-mvp.md) | Evidências datadas e condições dos testes. |
+| 11 | [Atendimento aos requisitos](atendimento-requisitos.md) | Comparação com o portal, prazos e pendências. |
+| 12 | [Documentação histórica](legado/LEIA-ME.md) | Referências preservadas de Banco de Dados I. |
 
-## O que está disponível
+## Apresentação de 03/12/2026
 
-- Código do CRUD de despesas, consulta de viagens, total e exportação CSV.
-- Scripts SQL, cinco consultas de relatório, auditoria, procedures e papéis do banco.
-- Cinco diagramas UML nativos no Visual Paradigm e suas imagens exportadas.
-- Modelo relacional textual e dicionário do esquema atual.
-- Testes automatizados e evidências históricas em `evidencias/`.
+- [PowerPoint editável](apresentacao/ControlTrip_Apresentacao.pptx).
+- [PDF com os apoios do ER](apresentacao/ControlTrip_Apresentacao.pdf).
+- [Roteiro de falas, demo e perguntas](apresentacao/ControlTrip_Roteiro.pdf).
+- [Conferência de entrega](apresentacao/ControlTrip_Conferencia.pdf).
 
-## Pendências para a apresentação
+São nove slides principais e três apoios do ER. Os apoios estão ocultos na sequência normal do PowerPoint e são abertos pelos botões do slide 3. A proposta de falas usa os quatro desenvolvedores da main e pode ser ajustada pela equipe.
 
-- Atualizar o diagrama ER legado do `.vpp` para o esquema atual de 11 tabelas, com PK, FK, cardinalidades e NOT NULL legíveis.
-- Revisar os diagramas com o código; o diagrama de estados representa uma evolução planejada, e a sequência mostra o fluxo de sucesso.
-- Montar o artigo no modelo da UNOESC e preencher autoria.
-- Preparar os nove slides sugeridos pelo professor, dividir as falas e ensaiar em dez minutos.
-- Conferir manualmente o download CSV no navegador e preparar capturas ou vídeo de reserva.
+## Organização adotada
 
-Os resultados de teste são datados. Não substituem uma execução no computador de cada integrante, e não constituem prova de que todas as exigências acadêmicas já estão concluídas.
+Os SQLs principais ficam diretamente em `sql/`, numerados de `01` a `07`, conforme o padrão da main. As quatro consultas históricas de Banco de Dados I estão em `sql/legado/`; os cinco relatórios do MVP estão em `sql/05_consultas.sql`.
 
-## Continuidade do repositório
+O modelo e o dicionário atuais utilizam os nomes `diagrama-relacional.md` e `dicionario-de-dados.md`. As versões anteriores estão em `legado/`. O ER atual está disponível em [PDF](diagrama-er.pdf), [PNG](diagrama-er.png), [SVG](diagrama-er.svg) e [Mermaid](diagrama-er.mmd).
 
-O MVP evolui o [ControlTrip de Banco de Dados I](https://github.com/SimoneAparecidaTP/ControlTrip). O [README original](legado/README-BDI.md) foi preservado com os requisitos e integrantes daquela etapa. Na branch publicada, os arquivos antigos de `sql/` e os documentos antigos continuam preservados; para executar o MVP, siga o README atual e os scripts de `sql/init/`. O modelo atual de 11 tabelas está em `modelo-relacional.md` e `dicionario-dados.md`.
+## Conferências antes da entrega
 
-O [exemplo do professor](https://github.com/robersonjfa/bd2-exemplo-hotel) orienta a organização em `java/`, `sql/` e `docs/` e a documentação de UML, acesso e backup. O ControlTrip mantém Java 21, Spring e repositories conforme a referência de Programação II usada no projeto; o exemplo hoteleiro usa Java 17, JDBC, DAO e service. As duas estruturas não são idênticas. As procedures existem no banco e são demonstradas no aceite SQL; o CRUD da API usa JPA.
+Revisar o artigo no README com o modelo UNOESC, atualizar o quadro de tarefas, publicar as alterações e ensaiar a apresentação. O portal fixa 02/12 para o compartilhamento com a professora e para as avaliações individuais, e 03/12 para a apresentação. Os resultados de teste possuem data e escopo próprios.

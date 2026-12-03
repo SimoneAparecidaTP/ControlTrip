@@ -11,7 +11,7 @@ END;
 $$;
 
 GRANT USAGE ON SCHEMA public TO controltrip_operador, controltrip_consulta;
-GRANT SELECT ON funcionario, cidade, moeda, categoria, viagem, vw_despesas_por_viagem
+GRANT SELECT ON funcionario, cidade, moeda, categoria, setor, viagem, vw_despesas_por_viagem
     TO controltrip_operador, controltrip_consulta;
 GRANT SELECT, INSERT, UPDATE, DELETE ON despesa TO controltrip_operador;
 GRANT USAGE, SELECT ON SEQUENCE despesa_id_seq TO controltrip_operador;

@@ -1,6 +1,6 @@
 # Especificação do MVP ControlTrip
 
-O MVP registra e consulta despesas em viagens pré-cadastradas e exporta o relatório em CSV. Usa Java 21, Spring Boot 4.1.1 e os pacotes `model`, `repository` e `controller`, conforme o projeto local `progII` da disciplina. As classes de relatório aplicam herança e sobrescrita estudadas em POO. O banco mantém as dez tabelas legadas.
+O MVP registra e consulta despesas em viagens pré-cadastradas e exporta o relatório em CSV. Usa Java 21, Spring Boot 4.1.1 e os pacotes `model`, `repository` e `controller`, conforme o projeto local `progII` da disciplina. As classes de relatório aplicam herança e sobrescrita estudadas em POO. O banco mantém as dez tabelas legadas e acrescenta `auditoria_despesa`, totalizando 11 tabelas.
 
 ## Regras adotadas para a demonstração
 
@@ -55,6 +55,6 @@ O projeto nativo `docs/uml/ControlTrip_MVP.vpp` reúne cinco diagramas UML edit�
 
 ## Origem dos scripts
 
-`02_create_tables.sql`, `03_indexes.sql` e `04_dados_exemplo.sql` foram recuperados do repositório original, branch `main`, cuja versão consultada terminava no commit `44bdb8c710a9849bf9ef49df7ce8994acc402c92`. Os arquivos foram copiados sem edição e conferidos por SHA-256. O script `Preparar-Banco.ps1` cria o banco local `controltrip`. Executar os arquivos em `sql/init/` em ordem numérica carrega o legado e acrescenta os recursos do MVP.
+`02_create_tables.sql`, `03_indexes.sql` e `04_dados_exemplo.sql` foram recuperados do repositório original, branch `main`, cuja versão consultada terminava no commit `44bdb8c710a9849bf9ef49df7ce8994acc402c92`. Os arquivos foram copiados sem edição e conferidos por SHA-256. O script `Preparar-Banco.ps1` cria o banco local `controltrip`. Executar os arquivos em `sql/` em ordem numérica carrega o legado e acrescenta os recursos do MVP.
 
 O artigo final deve usar o modelo da UNOESC e incluir as imagens exportadas, o dicionário de dados completo, o modelo relacional, as capturas reais da aplicação e os resultados de verificação. O ciclo completo de aprovação, a autenticação e a conversão histórica fazem parte da evolução do produto.

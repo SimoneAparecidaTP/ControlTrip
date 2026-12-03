@@ -1,4 +1,4 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param([string]$BackupPath)
 
 $ErrorActionPreference = 'Stop'
@@ -21,7 +21,7 @@ if ([int]$tabelas -eq 0) {
         Write-Output 'Backup restaurado no banco local.'
     } else {
         foreach ($nome in @('02_create_tables.sql','03_indexes.sql','04_dados_exemplo.sql')) {
-            Invoke-Postgres -Config $config -Argumentos @('-f', (Join-Path $raiz ('sql\init\' + $nome)))
+            Invoke-Postgres -Config $config -Argumentos @('-f', (Join-Path $raiz ('sql\' + $nome)))
         }
     }
 } elseif ($BackupPath) {
@@ -31,7 +31,7 @@ if ([int]$tabelas -eq 0) {
     if ([int]$base -ne 10) { throw 'O esquema existente nao corresponde ao ControlTrip. Os dados foram preservados.' }
 }
 foreach ($nome in @('06_recursos_mvp.sql','07_papeis.sql')) {
-    Invoke-Postgres -Config $config -Argumentos @('-f', (Join-Path $raiz ('sql\init\' + $nome)))
+    Invoke-Postgres -Config $config -Argumentos @('-f', (Join-Path $raiz ('sql\' + $nome)))
 }
 Invoke-Postgres -Config $config -Argumentos @('-c', 'SELECT id, status, justificativa FROM viagem ORDER BY id;')
 Write-Output 'Banco local preparado. Execute Configurar-Acessos.ps1 e Iniciar-Aplicacao.ps1.'

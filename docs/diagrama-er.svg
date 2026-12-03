@@ -1,0 +1,460 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="1760" viewBox="0 0 2480 1760" role="img" aria-labelledby="title desc">
+<title id="title">ControlTrip - Diagrama entidade-relacionamento fisico</title>
+<desc id="desc">Onze tabelas, quarenta e oito colunas e dez chaves estrangeiras do PostgreSQL. Notacao pe de galinha. Auditoria sem chaves estrangeiras.</desc>
+<rect width="2480" height="1760" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#172b3a">
+<text x="35" y="53" font-family="Helvetica" font-size="34" font-weight="bold" fill="#172b3a" text-anchor="start">ControlTrip | Modelo físico do banco de dados</text>
+<text x="35" y="87" font-family="Helvetica" font-size="21" font-weight="normal" fill="#172b3a" text-anchor="start">PostgreSQL • 11 tabelas • 48 colunas • 10 chaves estrangeiras • notação pé de galinha</text>
+<text x="35" y="121" font-family="Helvetica" font-size="18" font-weight="normal" fill="#172b3a" text-anchor="start">PK = chave primária   FK = chave estrangeira   UK = UNIQUE   NN = NOT NULL (obrigatório)</text>
+<polyline data-parent="estado" data-child="cidade" points="255,352 255,520" fill="none" stroke="#526778" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="263.0" y1="363.0" x2="247.0" y2="363.0" stroke="#526778" stroke-width="2"/>
+<line x1="263.0" y1="372.0" x2="247.0" y2="372.0" stroke="#526778" stroke-width="2"/>
+<circle cx="255.0" cy="489.0" r="7" stroke="#526778" stroke-width="2" fill="white"/>
+<line x1="255.0" y1="502.0" x2="246.0" y2="520.0" stroke="#526778" stroke-width="2"/>
+<line x1="255.0" y1="502.0" x2="264.0" y2="520.0" stroke="#526778" stroke-width="2"/>
+<text x="270" y="438" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">estadoid</text>
+<polyline data-parent="cidade" data-child="viagem" points="480,610 690,610" fill="none" stroke="#526778" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="491.0" y1="602.0" x2="491.0" y2="618.0" stroke="#526778" stroke-width="2"/>
+<line x1="500.0" y1="602.0" x2="500.0" y2="618.0" stroke="#526778" stroke-width="2"/>
+<circle cx="659.0" cy="610.0" r="7" stroke="#526778" stroke-width="2" fill="white"/>
+<line x1="672.0" y1="610.0" x2="690.0" y2="619.0" stroke="#526778" stroke-width="2"/>
+<line x1="672.0" y1="610.0" x2="690.0" y2="601.0" stroke="#526778" stroke-width="2"/>
+<text x="585" y="595" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="middle">cidadeid</text>
+<polyline data-parent="funcionario" data-child="viagem" points="945,352 945,500" fill="none" stroke="#526778" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="953.0" y1="363.0" x2="937.0" y2="363.0" stroke="#526778" stroke-width="2"/>
+<line x1="953.0" y1="372.0" x2="937.0" y2="372.0" stroke="#526778" stroke-width="2"/>
+<circle cx="945.0" cy="469.0" r="7" stroke="#526778" stroke-width="2" fill="white"/>
+<line x1="945.0" y1="482.0" x2="936.0" y2="500.0" stroke="#526778" stroke-width="2"/>
+<line x1="945.0" y1="482.0" x2="954.0" y2="500.0" stroke="#526778" stroke-width="2"/>
+<text x="965" y="423" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">responsável</text>
+<polyline data-parent="funcionario" data-child="viagem_funcionario" points="1200,246 1530,246" fill="none" stroke="#526778" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="1211.0" y1="238.0" x2="1211.0" y2="254.0" stroke="#526778" stroke-width="2"/>
+<line x1="1220.0" y1="238.0" x2="1220.0" y2="254.0" stroke="#526778" stroke-width="2"/>
+<circle cx="1499.0" cy="246.0" r="7" stroke="#526778" stroke-width="2" fill="white"/>
+<line x1="1512.0" y1="246.0" x2="1530.0" y2="255.0" stroke="#526778" stroke-width="2"/>
+<line x1="1512.0" y1="246.0" x2="1530.0" y2="237.0" stroke="#526778" stroke-width="2"/>
+<text x="1365" y="231" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="middle">participante</text>
+<polyline data-parent="viagem" data-child="viagem_funcionario" points="1230,500 1230,420 1805,420 1805,322" fill="none" stroke="#526778" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="1222.0" y1="489.0" x2="1238.0" y2="489.0" stroke="#526778" stroke-width="2"/>
+<line x1="1222.0" y1="480.0" x2="1238.0" y2="480.0" stroke="#526778" stroke-width="2"/>
+<circle cx="1805.0" cy="353.0" r="7" stroke="#526778" stroke-width="2" fill="white"/>
+<line x1="1805.0" y1="340.0" x2="1814.0" y2="322.0" stroke="#526778" stroke-width="2"/>
+<line x1="1805.0" y1="340.0" x2="1796.0" y2="322.0" stroke="#526778" stroke-width="2"/>
+<text x="1590" y="405" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="middle">viagemid</text>
+<polyline data-parent="setor" data-child="viagem" points="480,926 585,926 585,850 690,850" fill="none" stroke="#526778" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="491.0" y1="918.0" x2="491.0" y2="934.0" stroke="#526778" stroke-width="2"/>
+<line x1="500.0" y1="918.0" x2="500.0" y2="934.0" stroke="#526778" stroke-width="2"/>
+<circle cx="659.0" cy="850.0" r="7" stroke="#526778" stroke-width="2" fill="white"/>
+<line x1="672.0" y1="850.0" x2="690.0" y2="859.0" stroke="#526778" stroke-width="2"/>
+<line x1="672.0" y1="850.0" x2="690.0" y2="841.0" stroke="#526778" stroke-width="2"/>
+<text x="582" y="830" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="middle">setorid</text>
+<polyline data-parent="os" data-child="viagem" points="480,1196 830,1196 830,952" fill="none" stroke="#526778" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="491.0" y1="1188.0" x2="491.0" y2="1204.0" stroke="#526778" stroke-width="2"/>
+<line x1="500.0" y1="1188.0" x2="500.0" y2="1204.0" stroke="#526778" stroke-width="2"/>
+<circle cx="830.0" cy="983.0" r="7" stroke="#526778" stroke-width="2" fill="white"/>
+<line x1="830.0" y1="970.0" x2="839.0" y2="952.0" stroke="#526778" stroke-width="2"/>
+<line x1="830.0" y1="970.0" x2="821.0" y2="952.0" stroke="#526778" stroke-width="2"/>
+<text x="650" y="1180" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="middle">osid_os</text>
+<polyline data-parent="moeda" data-child="viagem" points="1230,1120 1230,952" fill="none" stroke="#526778" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="1222.0" y1="1109.0" x2="1238.0" y2="1109.0" stroke="#526778" stroke-width="2"/>
+<line x1="1222.0" y1="1100.0" x2="1238.0" y2="1100.0" stroke="#526778" stroke-width="2"/>
+<circle cx="1230.0" cy="983.0" r="7" stroke="#526778" stroke-width="2" fill="white"/>
+<line x1="1230.0" y1="970.0" x2="1239.0" y2="952.0" stroke="#526778" stroke-width="2"/>
+<line x1="1230.0" y1="970.0" x2="1221.0" y2="952.0" stroke="#526778" stroke-width="2"/>
+<text x="1250" y="1044" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">moedaid</text>
+<polyline data-parent="viagem" data-child="despesa" points="1340,665 1750,665" fill="none" stroke="#526778" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="1351.0" y1="657.0" x2="1351.0" y2="673.0" stroke="#526778" stroke-width="2"/>
+<line x1="1360.0" y1="657.0" x2="1360.0" y2="673.0" stroke="#526778" stroke-width="2"/>
+<circle cx="1719.0" cy="665.0" r="7" stroke="#526778" stroke-width="2" fill="white"/>
+<line x1="1732.0" y1="665.0" x2="1750.0" y2="674.0" stroke="#526778" stroke-width="2"/>
+<line x1="1732.0" y1="665.0" x2="1750.0" y2="656.0" stroke="#526778" stroke-width="2"/>
+<text x="1545" y="650" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="middle">viagemid</text>
+<polyline data-parent="categoria" data-child="despesa" points="2075,1020 2075,832" fill="none" stroke="#526778" stroke-width="2.3" stroke-linejoin="round"/>
+<line x1="2067.0" y1="1009.0" x2="2083.0" y2="1009.0" stroke="#526778" stroke-width="2"/>
+<line x1="2067.0" y1="1000.0" x2="2083.0" y2="1000.0" stroke="#526778" stroke-width="2"/>
+<circle cx="2075.0" cy="863.0" r="7" stroke="#526778" stroke-width="2" fill="white"/>
+<line x1="2075.0" y1="850.0" x2="2084.0" y2="832.0" stroke="#526778" stroke-width="2"/>
+<line x1="2075.0" y1="850.0" x2="2066.0" y2="832.0" stroke="#526778" stroke-width="2"/>
+<text x="2095" y="925" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">categoriaid</text>
+<g id="table-estado" data-table="estado">
+<rect x="35" y="170" width="445" height="182" fill="white" stroke="#243f56" stroke-width="2"/>
+<rect x="35" y="170" width="445" height="48" fill="#243f56"/>
+<text x="50" y="202" font-family="Helvetica" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="start">estado</text>
+<rect x="36" y="218" width="443" height="32" fill="#edf2f5"/>
+<text x="47" y="240" font-family="Helvetica" font-size="14" font-weight="bold" fill="#172b3a" text-anchor="start">Chave</text>
+<text x="111" y="240" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Campo</text>
+<text x="242" y="240" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Tipo</text>
+<text x="449" y="240" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="middle">NN</text>
+<text x="47" y="271" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">PK</text>
+<text x="111" y="271" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">id</text>
+<text x="242" y="271" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="449" y="271" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="estado.id" data-pk="true" data-fk="false" data-not-null="true"/>
+<rect x="36" y="280" width="443" height="30" fill="#f6f8fa"/>
+<text x="47" y="301" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">UK</text>
+<text x="111" y="301" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">nome</text>
+<text x="242" y="301" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(50)</text>
+<text x="449" y="301" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="estado.nome" data-pk="false" data-fk="false" data-not-null="true"/>
+<text x="47" y="331" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">UK</text>
+<text x="111" y="331" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">uf</text>
+<text x="242" y="331" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">CHAR(2)</text>
+<text x="449" y="331" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="estado.uf" data-pk="false" data-fk="false" data-not-null="true"/>
+</g>
+<g id="table-cidade" data-table="cidade">
+<rect x="35" y="520" width="445" height="214" fill="white" stroke="#243f56" stroke-width="2"/>
+<rect x="35" y="520" width="445" height="48" fill="#243f56"/>
+<text x="50" y="552" font-family="Helvetica" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="start">cidade</text>
+<rect x="36" y="568" width="443" height="32" fill="#edf2f5"/>
+<text x="47" y="590" font-family="Helvetica" font-size="14" font-weight="bold" fill="#172b3a" text-anchor="start">Chave</text>
+<text x="111" y="590" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Campo</text>
+<text x="242" y="590" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Tipo</text>
+<text x="449" y="590" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="middle">NN</text>
+<text x="47" y="621" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">PK</text>
+<text x="111" y="621" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">id</text>
+<text x="242" y="621" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="449" y="621" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="cidade.id" data-pk="true" data-fk="false" data-not-null="true"/>
+<rect x="36" y="630" width="443" height="30" fill="#f6f8fa"/>
+<text x="47" y="651" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="111" y="651" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">nome</text>
+<text x="242" y="651" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(60)</text>
+<text x="449" y="651" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="cidade.nome" data-pk="false" data-fk="false" data-not-null="true"/>
+<text x="47" y="681" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">FK</text>
+<text x="111" y="681" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">estadoid</text>
+<text x="242" y="681" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="449" y="681" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="cidade.estadoid" data-pk="false" data-fk="true" data-not-null="true"/>
+<text x="50" y="718" font-family="Helvetica" font-size="16" font-weight="normal" fill="#445969" text-anchor="start">UNIQUE (nome, estadoid)</text>
+</g>
+<g id="table-funcionario" data-table="funcionario">
+<rect x="690" y="170" width="510" height="182" fill="white" stroke="#243f56" stroke-width="2"/>
+<rect x="690" y="170" width="510" height="48" fill="#243f56"/>
+<text x="705" y="202" font-family="Helvetica" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="start">funcionario</text>
+<rect x="691" y="218" width="508" height="32" fill="#edf2f5"/>
+<text x="702" y="240" font-family="Helvetica" font-size="14" font-weight="bold" fill="#172b3a" text-anchor="start">Chave</text>
+<text x="766" y="240" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Campo</text>
+<text x="922" y="240" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Tipo</text>
+<text x="1169" y="240" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="middle">NN</text>
+<text x="702" y="271" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">PK</text>
+<text x="766" y="271" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">id</text>
+<text x="922" y="271" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="1169" y="271" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="funcionario.id" data-pk="true" data-fk="false" data-not-null="true"/>
+<rect x="691" y="280" width="508" height="30" fill="#f6f8fa"/>
+<text x="702" y="301" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">UK</text>
+<text x="766" y="301" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">cpf</text>
+<text x="922" y="301" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">CHAR(11)</text>
+<text x="1169" y="301" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="funcionario.cpf" data-pk="false" data-fk="false" data-not-null="true"/>
+<text x="702" y="331" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="766" y="331" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">nome</text>
+<text x="922" y="331" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(60)</text>
+<text x="1169" y="331" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="funcionario.nome" data-pk="false" data-fk="false" data-not-null="true"/>
+</g>
+<g id="table-viagem_funcionario" data-table="viagem_funcionario">
+<rect x="1530" y="170" width="550" height="152" fill="white" stroke="#243f56" stroke-width="2"/>
+<rect x="1530" y="170" width="550" height="48" fill="#243f56"/>
+<text x="1545" y="202" font-family="Helvetica" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="start">viagem_funcionario</text>
+<rect x="1531" y="218" width="548" height="32" fill="#edf2f5"/>
+<text x="1542" y="240" font-family="Helvetica" font-size="14" font-weight="bold" fill="#172b3a" text-anchor="start">Chave</text>
+<text x="1606" y="240" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Campo</text>
+<text x="1810" y="240" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Tipo</text>
+<text x="2049" y="240" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="middle">NN</text>
+<text x="1542" y="271" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">PK,FK</text>
+<text x="1606" y="271" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">viagemid</text>
+<text x="1810" y="271" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="2049" y="271" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem_funcionario.viagemid" data-pk="true" data-fk="true" data-not-null="true"/>
+<rect x="1531" y="280" width="548" height="30" fill="#f6f8fa"/>
+<text x="1542" y="301" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">PK,FK</text>
+<text x="1606" y="301" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">funcionarioid</text>
+<text x="1810" y="301" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="2049" y="301" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem_funcionario.funcionarioid" data-pk="true" data-fk="true" data-not-null="true"/>
+</g>
+<g id="table-viagem" data-table="viagem">
+<rect x="690" y="500" width="650" height="452" fill="white" stroke="#1d5669" stroke-width="2"/>
+<rect x="690" y="500" width="650" height="48" fill="#1d5669"/>
+<text x="705" y="532" font-family="Helvetica" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="start">viagem</text>
+<rect x="691" y="548" width="648" height="32" fill="#edf2f5"/>
+<text x="702" y="570" font-family="Helvetica" font-size="14" font-weight="bold" fill="#172b3a" text-anchor="start">Chave</text>
+<text x="766" y="570" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Campo</text>
+<text x="1050" y="570" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Tipo</text>
+<text x="1309" y="570" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="middle">NN</text>
+<text x="702" y="601" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">PK</text>
+<text x="766" y="601" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">id</text>
+<text x="1050" y="601" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="1309" y="601" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem.id" data-pk="true" data-fk="false" data-not-null="true"/>
+<rect x="691" y="610" width="648" height="30" fill="#f6f8fa"/>
+<text x="702" y="631" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">FK</text>
+<text x="766" y="631" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">funcionarioid</text>
+<text x="1050" y="631" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="1309" y="631" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem.funcionarioid" data-pk="false" data-fk="true" data-not-null="true"/>
+<text x="702" y="661" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">FK</text>
+<text x="766" y="661" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">cidadeid</text>
+<text x="1050" y="661" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="1309" y="661" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem.cidadeid" data-pk="false" data-fk="true" data-not-null="true"/>
+<rect x="691" y="670" width="648" height="30" fill="#f6f8fa"/>
+<text x="702" y="691" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">FK</text>
+<text x="766" y="691" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">setorid</text>
+<text x="1050" y="691" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="1309" y="691" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem.setorid" data-pk="false" data-fk="true" data-not-null="true"/>
+<text x="702" y="721" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">FK</text>
+<text x="766" y="721" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">osid_os</text>
+<text x="1050" y="721" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="1309" y="721" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem.osid_os" data-pk="false" data-fk="true" data-not-null="true"/>
+<rect x="691" y="730" width="648" height="30" fill="#f6f8fa"/>
+<text x="702" y="751" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">FK</text>
+<text x="766" y="751" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">moedaid</text>
+<text x="1050" y="751" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="1309" y="751" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem.moedaid" data-pk="false" data-fk="true" data-not-null="true"/>
+<text x="702" y="781" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="766" y="781" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">status</text>
+<text x="1050" y="781" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(20)</text>
+<text x="1309" y="781" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem.status" data-pk="false" data-fk="false" data-not-null="true"/>
+<rect x="691" y="790" width="648" height="30" fill="#f6f8fa"/>
+<text x="702" y="811" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="766" y="811" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">justificativa</text>
+<text x="1050" y="811" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(255)</text>
+<text x="1309" y="811" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem.justificativa" data-pk="false" data-fk="false" data-not-null="true"/>
+<text x="702" y="841" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="766" y="841" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">data_criacao</text>
+<text x="1050" y="841" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">DATE</text>
+<text x="1309" y="841" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem.data_criacao" data-pk="false" data-fk="false" data-not-null="true"/>
+<rect x="691" y="850" width="648" height="30" fill="#f6f8fa"/>
+<text x="702" y="871" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="766" y="871" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">data_fechamento</text>
+<text x="1050" y="871" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">DATE</text>
+<text x="1309" y="871" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem.data_fechamento" data-pk="false" data-fk="false" data-not-null="true"/>
+<text x="702" y="901" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="766" y="901" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">data_inicio_viagem</text>
+<text x="1050" y="901" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">DATE</text>
+<text x="1309" y="901" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem.data_inicio_viagem" data-pk="false" data-fk="false" data-not-null="true"/>
+<rect x="691" y="910" width="648" height="30" fill="#f6f8fa"/>
+<text x="702" y="931" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="766" y="931" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">data_termino_fechamento</text>
+<text x="1050" y="931" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">DATE</text>
+<text x="1309" y="931" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="viagem.data_termino_fechamento" data-pk="false" data-fk="false" data-not-null="true"/>
+</g>
+<g id="table-despesa" data-table="despesa">
+<rect x="1750" y="500" width="650" height="332" fill="white" stroke="#1d5669" stroke-width="2"/>
+<rect x="1750" y="500" width="650" height="48" fill="#1d5669"/>
+<text x="1765" y="532" font-family="Helvetica" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="start">despesa</text>
+<rect x="1751" y="548" width="648" height="32" fill="#edf2f5"/>
+<text x="1762" y="570" font-family="Helvetica" font-size="14" font-weight="bold" fill="#172b3a" text-anchor="start">Chave</text>
+<text x="1826" y="570" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Campo</text>
+<text x="2110" y="570" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Tipo</text>
+<text x="2369" y="570" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="middle">NN</text>
+<text x="1762" y="601" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">PK</text>
+<text x="1826" y="601" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">id</text>
+<text x="2110" y="601" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="2369" y="601" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="despesa.id" data-pk="true" data-fk="false" data-not-null="true"/>
+<rect x="1751" y="610" width="648" height="30" fill="#f6f8fa"/>
+<text x="1762" y="631" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">FK</text>
+<text x="1826" y="631" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">viagemid</text>
+<text x="2110" y="631" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="2369" y="631" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="despesa.viagemid" data-pk="false" data-fk="true" data-not-null="true"/>
+<text x="1762" y="661" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">FK</text>
+<text x="1826" y="661" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">categoriaid</text>
+<text x="2110" y="661" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="2369" y="661" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="despesa.categoriaid" data-pk="false" data-fk="true" data-not-null="true"/>
+<rect x="1751" y="670" width="648" height="30" fill="#f6f8fa"/>
+<text x="1762" y="691" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="1826" y="691" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">data</text>
+<text x="2110" y="691" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">DATE</text>
+<text x="2369" y="691" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="despesa.data" data-pk="false" data-fk="false" data-not-null="true"/>
+<text x="1762" y="721" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="1826" y="721" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">pagamento</text>
+<text x="2110" y="721" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(25)</text>
+<text x="2369" y="721" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="despesa.pagamento" data-pk="false" data-fk="false" data-not-null="true"/>
+<rect x="1751" y="730" width="648" height="30" fill="#f6f8fa"/>
+<text x="1762" y="751" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="1826" y="751" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">valor</text>
+<text x="2110" y="751" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">NUMERIC(15,2)</text>
+<text x="2369" y="751" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="despesa.valor" data-pk="false" data-fk="false" data-not-null="true"/>
+<text x="1762" y="781" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="1826" y="781" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">anexo</text>
+<text x="2110" y="781" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(255)</text>
+<text x="2369" y="781" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="despesa.anexo" data-pk="false" data-fk="false" data-not-null="true"/>
+<rect x="1751" y="790" width="648" height="30" fill="#f6f8fa"/>
+<text x="1762" y="811" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="1826" y="811" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">observacao</text>
+<text x="2110" y="811" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(80)</text>
+<text x="2369" y="811" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="despesa.observacao" data-pk="false" data-fk="false" data-not-null="true"/>
+</g>
+<g id="table-setor" data-table="setor">
+<rect x="35" y="850" width="445" height="152" fill="white" stroke="#243f56" stroke-width="2"/>
+<rect x="35" y="850" width="445" height="48" fill="#243f56"/>
+<text x="50" y="882" font-family="Helvetica" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="start">setor</text>
+<rect x="36" y="898" width="443" height="32" fill="#edf2f5"/>
+<text x="47" y="920" font-family="Helvetica" font-size="14" font-weight="bold" fill="#172b3a" text-anchor="start">Chave</text>
+<text x="111" y="920" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Campo</text>
+<text x="242" y="920" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Tipo</text>
+<text x="449" y="920" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="middle">NN</text>
+<text x="47" y="951" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">PK</text>
+<text x="111" y="951" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">id</text>
+<text x="242" y="951" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="449" y="951" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="setor.id" data-pk="true" data-fk="false" data-not-null="true"/>
+<rect x="36" y="960" width="443" height="30" fill="#f6f8fa"/>
+<text x="47" y="981" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">UK</text>
+<text x="111" y="981" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">nome</text>
+<text x="242" y="981" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(60)</text>
+<text x="449" y="981" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="setor.nome" data-pk="false" data-fk="false" data-not-null="true"/>
+</g>
+<g id="table-os" data-table="os">
+<rect x="35" y="1120" width="445" height="152" fill="white" stroke="#243f56" stroke-width="2"/>
+<rect x="35" y="1120" width="445" height="48" fill="#243f56"/>
+<text x="50" y="1152" font-family="Helvetica" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="start">os</text>
+<rect x="36" y="1168" width="443" height="32" fill="#edf2f5"/>
+<text x="47" y="1190" font-family="Helvetica" font-size="14" font-weight="bold" fill="#172b3a" text-anchor="start">Chave</text>
+<text x="111" y="1190" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Campo</text>
+<text x="242" y="1190" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Tipo</text>
+<text x="449" y="1190" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="middle">NN</text>
+<text x="47" y="1221" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">PK</text>
+<text x="111" y="1221" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">id_os</text>
+<text x="242" y="1221" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="449" y="1221" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="os.id_os" data-pk="true" data-fk="false" data-not-null="true"/>
+<rect x="36" y="1230" width="443" height="30" fill="#f6f8fa"/>
+<text x="47" y="1251" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="111" y="1251" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">descricao</text>
+<text x="242" y="1251" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(255)</text>
+<text x="449" y="1251" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="os.descricao" data-pk="false" data-fk="false" data-not-null="true"/>
+</g>
+<g id="table-moeda" data-table="moeda">
+<rect x="1050" y="1120" width="605" height="182" fill="white" stroke="#243f56" stroke-width="2"/>
+<rect x="1050" y="1120" width="605" height="48" fill="#243f56"/>
+<text x="1065" y="1152" font-family="Helvetica" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="start">moeda</text>
+<rect x="1051" y="1168" width="603" height="32" fill="#edf2f5"/>
+<text x="1062" y="1190" font-family="Helvetica" font-size="14" font-weight="bold" fill="#172b3a" text-anchor="start">Chave</text>
+<text x="1126" y="1190" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Campo</text>
+<text x="1335" y="1190" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Tipo</text>
+<text x="1624" y="1190" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="middle">NN</text>
+<text x="1062" y="1221" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">PK</text>
+<text x="1126" y="1221" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">id</text>
+<text x="1335" y="1221" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="1624" y="1221" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="moeda.id" data-pk="true" data-fk="false" data-not-null="true"/>
+<rect x="1051" y="1230" width="603" height="30" fill="#f6f8fa"/>
+<text x="1062" y="1251" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">UK</text>
+<text x="1126" y="1251" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">unidade_monetaria</text>
+<text x="1335" y="1251" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(5)</text>
+<text x="1624" y="1251" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="moeda.unidade_monetaria" data-pk="false" data-fk="false" data-not-null="true"/>
+<text x="1062" y="1281" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="1126" y="1281" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">cotacao_conversao</text>
+<text x="1335" y="1281" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">NUMERIC(10,4)</text>
+<text x="1624" y="1281" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="moeda.cotacao_conversao" data-pk="false" data-fk="false" data-not-null="true"/>
+</g>
+<g id="table-categoria" data-table="categoria">
+<rect x="1750" y="1020" width="650" height="152" fill="white" stroke="#243f56" stroke-width="2"/>
+<rect x="1750" y="1020" width="650" height="48" fill="#243f56"/>
+<text x="1765" y="1052" font-family="Helvetica" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="start">categoria</text>
+<rect x="1751" y="1068" width="648" height="32" fill="#edf2f5"/>
+<text x="1762" y="1090" font-family="Helvetica" font-size="14" font-weight="bold" fill="#172b3a" text-anchor="start">Chave</text>
+<text x="1826" y="1090" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Campo</text>
+<text x="2110" y="1090" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Tipo</text>
+<text x="2369" y="1090" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="middle">NN</text>
+<text x="1762" y="1121" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">PK</text>
+<text x="1826" y="1121" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">id</text>
+<text x="2110" y="1121" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="2369" y="1121" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="categoria.id" data-pk="true" data-fk="false" data-not-null="true"/>
+<rect x="1751" y="1130" width="648" height="30" fill="#f6f8fa"/>
+<text x="1762" y="1151" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">UK</text>
+<text x="1826" y="1151" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">nome_da_categoria</text>
+<text x="2110" y="1151" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(30)</text>
+<text x="2369" y="1151" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="categoria.nome_da_categoria" data-pk="false" data-fk="false" data-not-null="true"/>
+</g>
+<g id="table-auditoria_despesa" data-table="auditoria_despesa">
+<rect x="35" y="1380" width="900" height="332" fill="white" stroke="#8a571e" stroke-width="2"/>
+<rect x="35" y="1380" width="900" height="48" fill="#8a571e"/>
+<text x="50" y="1412" font-family="Helvetica" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="start">auditoria_despesa</text>
+<rect x="36" y="1428" width="898" height="32" fill="#edf2f5"/>
+<text x="47" y="1450" font-family="Helvetica" font-size="14" font-weight="bold" fill="#172b3a" text-anchor="start">Chave</text>
+<text x="111" y="1450" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Campo</text>
+<text x="430" y="1450" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="start">Tipo</text>
+<text x="904" y="1450" font-family="Helvetica" font-size="15" font-weight="bold" fill="#172b3a" text-anchor="middle">NN</text>
+<text x="47" y="1481" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start">PK</text>
+<text x="111" y="1481" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">id</text>
+<text x="430" y="1481" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">BIGINT</text>
+<text x="904" y="1481" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="auditoria_despesa.id" data-pk="true" data-fk="false" data-not-null="true"/>
+<rect x="36" y="1490" width="898" height="30" fill="#f6f8fa"/>
+<text x="47" y="1511" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="111" y="1511" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">despesa_id</text>
+<text x="430" y="1511" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="904" y="1511" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="auditoria_despesa.despesa_id" data-pk="false" data-fk="false" data-not-null="true"/>
+<text x="47" y="1541" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="111" y="1541" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">viagem_id</text>
+<text x="430" y="1541" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">INTEGER</text>
+<text x="904" y="1541" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="auditoria_despesa.viagem_id" data-pk="false" data-fk="false" data-not-null="true"/>
+<rect x="36" y="1550" width="898" height="30" fill="#f6f8fa"/>
+<text x="47" y="1571" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="111" y="1571" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">operacao</text>
+<text x="430" y="1571" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">VARCHAR(10)</text>
+<text x="904" y="1571" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="auditoria_despesa.operacao" data-pk="false" data-fk="false" data-not-null="true"/>
+<text x="47" y="1601" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="111" y="1601" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">usuario</text>
+<text x="430" y="1601" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">TEXT</text>
+<text x="904" y="1601" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="auditoria_despesa.usuario" data-pk="false" data-fk="false" data-not-null="true"/>
+<rect x="36" y="1610" width="898" height="30" fill="#f6f8fa"/>
+<text x="47" y="1631" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="111" y="1631" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">instante</text>
+<text x="430" y="1631" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">TIMESTAMPTZ</text>
+<text x="904" y="1631" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Sim</text>
+<metadata data-column="auditoria_despesa.instante" data-pk="false" data-fk="false" data-not-null="true"/>
+<text x="47" y="1661" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="111" y="1661" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">antes</text>
+<text x="430" y="1661" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">JSONB</text>
+<text x="904" y="1661" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Não</text>
+<metadata data-column="auditoria_despesa.antes" data-pk="false" data-fk="false" data-not-null="false"/>
+<rect x="36" y="1670" width="898" height="30" fill="#f6f8fa"/>
+<text x="47" y="1691" font-family="Helvetica" font-size="14" font-weight="bold" fill="#1d5669" text-anchor="start"></text>
+<text x="111" y="1691" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">depois</text>
+<text x="430" y="1691" font-family="Helvetica" font-size="16" font-weight="normal" fill="#172b3a" text-anchor="start">JSONB</text>
+<text x="904" y="1691" font-family="Helvetica" font-size="15" font-weight="normal" fill="#172b3a" text-anchor="middle">Não</text>
+<metadata data-column="auditoria_despesa.depois" data-pk="false" data-fk="false" data-not-null="false"/>
+</g>
+<text x="1040" y="1442" font-family="Helvetica" font-size="24" font-weight="bold" fill="#172b3a" text-anchor="start">Como ler os relacionamentos</text>
+<text x="1040" y="1480" font-family="Helvetica" font-size="20" font-weight="normal" fill="#172b3a" text-anchor="start">Cada registro dependente referencia exatamente 1 registro da tabela principal.</text>
+<text x="1040" y="1512" font-family="Helvetica" font-size="20" font-weight="normal" fill="#172b3a" text-anchor="start">Um registro principal pode ser referenciado por 0..N registros dependentes.</text>
+<text x="1040" y="1562" font-family="Helvetica" font-size="24" font-weight="bold" fill="#8a571e" text-anchor="start">Auditoria histórica</text>
+<text x="1040" y="1598" font-family="Helvetica" font-size="20" font-weight="normal" fill="#172b3a" text-anchor="start">despesa_id e viagem_id guardam os IDs da operação; não são chaves estrangeiras.</text>
+<text x="1040" y="1630" font-family="Helvetica" font-size="20" font-weight="normal" fill="#172b3a" text-anchor="start">Os eventos permanecem após a exclusão. antes e depois aceitam NULL.</text>
+<text x="1040" y="1662" font-family="Helvetica" font-size="18" font-weight="normal" fill="#172b3a" text-anchor="start">A view vw_despesas_por_viagem não é uma tabela e não integra este ER.</text>
+<text x="35" y="1732" font-family="Helvetica" font-size="17" font-weight="normal" fill="#172b3a" text-anchor="start">Fonte: sql/02_create_tables.sql e 06_recursos_mvp.sql; conferência pelo catálogo em docs/evidencias/esquema-banco.json.</text>
+</g></svg>

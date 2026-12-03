@@ -1,0 +1,84 @@
+erDiagram
+    direction LR
+    %% NN = NOT NULL; UK composto de cidade: (nome, estadoid).
+    %% Auditoria conserva IDs historicos sem FK.
+    auditoria_despesa {
+        bigint id PK "NN; BIGINT"
+        integer despesa_id "NN; INTEGER"
+        integer viagem_id "NN; INTEGER"
+        varchar operacao "NN; VARCHAR(10)"
+        text usuario "NN; TEXT"
+        timestamptz instante "NN; TIMESTAMPTZ"
+        jsonb antes "NULL; JSONB"
+        jsonb depois "NULL; JSONB"
+    }
+    categoria {
+        integer id PK "NN; INTEGER"
+        varchar nome_da_categoria UK "NN; VARCHAR(30)"
+    }
+    cidade {
+        integer id PK "NN; INTEGER"
+        varchar nome "NN; VARCHAR(60)"
+        integer estadoid FK "NN; INTEGER"
+    }
+    despesa {
+        integer id PK "NN; INTEGER"
+        integer viagemid FK "NN; INTEGER"
+        integer categoriaid FK "NN; INTEGER"
+        date data "NN; DATE"
+        varchar pagamento "NN; VARCHAR(25)"
+        numeric valor "NN; NUMERIC(15,2)"
+        varchar anexo "NN; VARCHAR(255)"
+        varchar observacao "NN; VARCHAR(80)"
+    }
+    estado {
+        integer id PK "NN; INTEGER"
+        varchar nome UK "NN; VARCHAR(50)"
+        char uf UK "NN; CHAR(2)"
+    }
+    funcionario {
+        integer id PK "NN; INTEGER"
+        char cpf UK "NN; CHAR(11)"
+        varchar nome "NN; VARCHAR(60)"
+    }
+    moeda {
+        integer id PK "NN; INTEGER"
+        varchar unidade_monetaria UK "NN; VARCHAR(5)"
+        numeric cotacao_conversao "NN; NUMERIC(10,4)"
+    }
+    os {
+        integer id_os PK "NN; INTEGER"
+        varchar descricao "NN; VARCHAR(255)"
+    }
+    setor {
+        integer id PK "NN; INTEGER"
+        varchar nome UK "NN; VARCHAR(60)"
+    }
+    viagem {
+        integer id PK "NN; INTEGER"
+        integer funcionarioid FK "NN; INTEGER"
+        integer cidadeid FK "NN; INTEGER"
+        integer setorid FK "NN; INTEGER"
+        integer osid_os FK "NN; INTEGER"
+        integer moedaid FK "NN; INTEGER"
+        varchar status "NN; VARCHAR(20)"
+        varchar justificativa "NN; VARCHAR(255)"
+        date data_criacao "NN; DATE"
+        date data_fechamento "NN; DATE"
+        date data_inicio_viagem "NN; DATE"
+        date data_termino_fechamento "NN; DATE"
+    }
+    viagem_funcionario {
+        integer viagemid PK,FK "NN; INTEGER"
+        integer funcionarioid PK,FK "NN; INTEGER"
+    }
+    estado ||..o{ cidade : pertence
+    categoria ||..o{ despesa : categoriaid
+    viagem ||..o{ despesa : viagemid
+    cidade ||..o{ viagem : cidadeid
+    funcionario ||..o{ viagem : responsavel
+    moeda ||..o{ viagem : moedaid
+    os ||..o{ viagem : osid_os
+    setor ||..o{ viagem : setorid
+    funcionario ||--o{ viagem_funcionario : participa
+    viagem ||--o{ viagem_funcionario : viagemid

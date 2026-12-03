@@ -151,7 +151,7 @@ class MvpIntegracaoIT {
                 rejeitarSql(auditor, "CALL sp_registrar_despesa(" + outra + "," + alimentacao + ",CURRENT_DATE,'DINHEIRO',10,'x.pdf','x')", "42501", "Auditor nao pode executar procedure de escrita");
             }
             try (Statement s = admin.createStatement()) {
-                boolean tem = s.execute(Files.readString(projeto.resolve("sql/relatorios.sql")));
+                boolean tem = s.execute(Files.readString(projeto.resolve("sql/05_consultas.sql")));
                 int consultas = 0;
                 do {
                     if (tem) { try (ResultSet r = s.getResultSet()) { while (r.next()) {} } consultas++; }
