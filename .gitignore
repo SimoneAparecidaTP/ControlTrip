@@ -39,3 +39,6 @@ Desktop.ini
 
 # Evidencia do ambiente anterior
 docs/evidencias/docker.txt
+
+# Materiais de apresentacao e preparacao mantidos localmente
+/apresentacao-local/

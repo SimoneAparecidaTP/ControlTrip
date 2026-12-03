@@ -92,19 +92,19 @@ O fluxo da aplicação é **navegador → controller → repository → PostgreS
 | Enumeração | `Pagamento` representa os métodos de pagamento permitidos. |
 | JavaDoc | Classes e operações documentadas no código e exportadas em HTML. |
 
-A hierarquia dos relatórios possui estrutura de Template Method. O trabalho demonstra os conceitos de POO exigidos; não declara uma implementação de Factory Method, Adapter ou Observer.
+A hierarquia dos relatórios segue Template Method: a classe abstrata define a geração do relatório e as subclasses implementam a formatação para JSON e CSV.
 
 ## Relação com o Exemplo do Professor
 
 O [exemplo do professor](https://github.com/robersonjfa/bd2-exemplo-hotel) orienta a organização em `java/`, `sql/` e `docs/`, a documentação e os recursos de banco. O ControlTrip preserva o formato acadêmico e a autoria da sua main e utiliza Spring/JPA com controller/repository, conforme Programação II. O exemplo utiliza JDBC/DAO/service e menu de console.
 
-O CRUD do ControlTrip grava via JPA e demonstra as duas procedures no SQL; a exclusão de despesas é permitida ao operador e fica registrada na auditoria. O backup utiliza PowerShell no Windows. A [comparação completa](docs/atendimento-requisitos.md) relaciona essas escolhas aos requisitos oficiais.
+O CRUD do ControlTrip grava via JPA e demonstra as duas procedures no SQL; a exclusão de despesas é permitida ao operador e fica registrada na auditoria. O backup utiliza PowerShell no Windows.
 
 ## Telas do sistema
 
 ![Consulta e manutenção de despesas](docs/imagens/tela-despesas.jpg)
 
-Captura de um ensaio anterior: seleção da viagem, responsável, situação, total, tabela, edição, exclusão e exportação. Os valores dessa imagem pertencem ao ensaio registrado. O roteiro atual prepara Hospedagem de R$ 120,00 e cadastra Alimentação de R$ 80,00, depois editada para R$ 85,00.
+A tela apresenta a seleção da viagem, o responsável, a situação, o total e os controles para cadastrar, editar, excluir e exportar despesas. Os registros exibidos são dados fictícios de teste.
 
 ## Diagramas UML
 
@@ -159,8 +159,7 @@ O diagrama apresenta o fluxo principal do cadastro. As alternativas estão na es
 | `sql/legado/` | Consultas preservadas de Banco de Dados I. |
 | `docs/diagrama-relacional.md` | Modelo atual e justificativas de normalização. |
 | `docs/dicionario-de-dados.md` | Tipos, chaves, nulidade e restrições do esquema atual. |
-| `docs/uml/` | Diagramas nativos, imagens e roteiros. |
-| `docs/apresentacao/` | Slides, roteiro, apoios do ER e conferência da entrega. |
+| `docs/uml/` | Diagramas nativos, imagens e fontes PlantUML. |
 | `docs/evidencias/` | Registros de teste identificados por data e escopo. |
 | `docs/legado/` | Documentação histórica do semestre anterior. |
 
@@ -263,22 +262,7 @@ Na pasta `java/`:
 .\mvnw.cmd org.apache.maven.plugins:maven-javadoc-plugin:3.12.0:javadoc
 ```
 
-O roteiro `scripts/Verificar-Entrega.ps1` verifica construção, backup/restore, regras SQL, integração em uma cópia separada e JavaDoc. Os registros disponíveis incluem cinco testes unitários e o aceite HTTP de 46 conferências de 29/11/2026. Os resultados têm data e escopo próprios em [verificação do MVP](docs/verificacao-mvp.md); a conferência técnica e acadêmica está em [atendimento aos requisitos](docs/atendimento-requisitos.md).
-
-## Metodologia de Planejamento
-
-O trabalho utiliza um quadro documental com as etapas **A fazer → Em andamento → Em revisão → Concluído**. O [planejamento da reta final](docs/planejamento.md), iniciado em 02/12/2026, reúne os artefatos existentes e as tarefas restantes, com critérios de conclusão e responsáveis a confirmar pela equipe. Os registros devem ser atualizados conforme as atividades são executadas e revisadas.
-
-## Apresentação
-
-A apresentação de **03/12/2026** possui nove slides principais e três apoios do ER, com duração prevista de dez minutos para quatro integrantes. Os apoios ficam ocultos na sequência normal do PowerPoint e são acessados pelos botões do slide 3; no PDF, aparecem ao final com links de navegação.
-
-- [PowerPoint editável](docs/apresentacao/ControlTrip_Apresentacao.pptx).
-- [Apresentação em PDF](docs/apresentacao/ControlTrip_Apresentacao.pdf).
-- [Roteiro de falas, demonstração e perguntas](docs/apresentacao/ControlTrip_Roteiro.pdf).
-- [Conferência da entrega](docs/apresentacao/ControlTrip_Conferencia.pdf).
-
-Para o demo, prepare Hospedagem de R$ 120,00 em uma viagem aprovada em BRL. Cadastre Alimentação de R$ 80,00, edite para R$ 85,00, cadastre e exclua um gasto temporário e exporte o CSV. O total final será R$ 205,00 sobre essa base preparada. Faça o ensaio com cronômetro e mantenha o PDF e as capturas disponíveis para o plano B.
+O roteiro `scripts/Verificar-Entrega.ps1` verifica construção, backup/restore, regras SQL, integração em uma cópia separada e JavaDoc. Os registros disponíveis incluem cinco testes unitários e o aceite HTTP de 46 conferências de 29/11/2026. Os resultados têm data e escopo próprios em [verificação do MVP](docs/verificacao-mvp.md).
 
 ## Resultados e Conclusões
 
@@ -286,7 +270,7 @@ O recorte implementado integra a interface, a API Java e o PostgreSQL para regis
 
 As principais dificuldades envolveram configurar o ambiente local, conferir a prontidão do PostgreSQL e manter código, modelo e consultas coerentes. Os conceitos de POO foram aplicados nas entidades e na hierarquia de relatórios, e as consultas relacionais permitiram consolidar os gastos sem misturar moedas nem duplicar despesas pelos participantes.
 
-Os próximos passos do produto incluem autenticação web, aprovação completa das viagens e conversão histórica de moedas. A entrega acadêmica deve conferir o formato do artigo no modelo UNOESC, registrar o uso do planejamento e cumprir as avaliações individuais previstas nas disciplinas.
+Os próximos passos do produto incluem autenticação web, aprovação completa das viagens e conversão histórica de moedas.
 
 ---
 

@@ -10,7 +10,7 @@ Abra o [PDF vetorial em A3](diagrama-er.pdf) para ampliar ou imprimir, o [SVG](d
 
 A auditoria aparece separada porque `despesa_id` e `viagem_id` são referências históricas sem FK. Somente os campos `antes` e `depois` aceitam NULL; os demais 46 campos são NOT NULL. A view `vw_despesas_por_viagem` não é uma tabela.
 
-O arquivo `uml/ControlTrip_MVP.vpp` ainda conserva o ER legado de dez tabelas. Para o esquema atual e a apresentação, use as exportações acima; a sincronização do ER nativo no Visual Paradigm permanece pendente.
+O arquivo `uml/ControlTrip_MVP.vpp` ainda conserva o ER legado de dez tabelas. As exportações acima representam o esquema atual; a sincronização do ER nativo no Visual Paradigm permanece pendente.
 
 ## auditoria_despesa
 

@@ -2,7 +2,7 @@
 
 O MVP registra e consulta despesas em viagens pré-cadastradas e exporta o relatório em CSV. Usa Java 21, Spring Boot 4.1.1 e os pacotes `model`, `repository` e `controller`, conforme o projeto local `progII` da disciplina. As classes de relatório aplicam herança e sobrescrita estudadas em POO. O banco mantém as dez tabelas legadas e acrescenta `auditoria_despesa`, totalizando 11 tabelas.
 
-## Regras adotadas para a demonstração
+## Regras de negócio do MVP
 
 O CRUD permite incluir, editar e excluir despesas de viagens com status **APROVADO** e moeda **BRL**. Essa correspondência foi adotada para usar os estados reais do ControlTrip. As viagens dos demais estados e moedas podem ser consultadas e exportadas. Cada total usa a moeda original da viagem. O cadastro registra uma referência textual do comprovante, como `nota-hotel.pdf`. A referência e a observação são obrigatórias no formulário.
 
@@ -42,19 +42,12 @@ Os valores são positivos, têm até 13 dígitos inteiros e duas casas decimais.
 
 **Pós-condição** · Uma despesa e seu evento de auditoria são persistidos na viagem escolhida. Os fluxos de validação rejeitada mantêm o banco sem o novo lançamento.
 
-## Diagramas e planejamento
+## Diagramas
 
 O projeto nativo `docs/uml/ControlTrip_MVP.vpp` reúne cinco diagramas UML editáveis, revisados no Visual Paradigm 18.0 Community Edition. As imagens foram exportadas em `docs/uml/imagens/`. A notação segue as aulas 05 a 08. O diagrama de estados documenta a evolução planejada; a sequência mostra o fluxo principal do UC05, com as alternativas detalhadas no diagrama de atividades e nesta especificação. O diagrama relacional legado foi preservado como referência histórica. Os arquivos PlantUML permanecem como roteiros anteriores. Consulte `docs/uml/LEIA-ME.md` para os recortes adotados.
 
-| Etapa Kanban | Critério de saída |
-| --- | --- |
-| A fazer | Tarefa com requisito, responsável e resultado esperado. |
-| Em andamento | Código ou diagrama em elaboração. O grupo define o limite de WIP. |
-| Em revisão | Outro integrante confere a tarefa e a evidência. |
-| Concluído | Evidência registrada e critério de aceite atendido. |
-
 ## Origem dos scripts
 
-`02_create_tables.sql`, `03_indexes.sql` e `04_dados_exemplo.sql` foram recuperados do repositório original, branch `main`, cuja versão consultada terminava no commit `44bdb8c710a9849bf9ef49df7ce8994acc402c92`. Os arquivos foram copiados sem edição e conferidos por SHA-256. O script `Preparar-Banco.ps1` cria o banco local `controltrip`. Executar os arquivos em `sql/` em ordem numérica carrega o legado e acrescenta os recursos do MVP.
+`02_create_tables.sql`, `03_indexes.sql` e `04_dados_exemplo.sql` foram recuperados do repositório original, branch `main`, cuja versão consultada terminava no commit `44bdb8c710a9849bf9ef49df7ce8994acc402c92`. Os arquivos foram copiados sem edição e conferidos por SHA-256. O script `Preparar-Banco.ps1` cria o banco local `controltrip`, carrega os dados legados e aplica os recursos do MVP. As consultas de `sql/05_consultas.sql` devem ser executadas após a preparação, pois utilizam a view criada por `sql/06_recursos_mvp.sql`.
 
-O artigo final deve usar o modelo da UNOESC e incluir as imagens exportadas, o dicionário de dados completo, o modelo relacional, as capturas reais da aplicação e os resultados de verificação. O ciclo completo de aprovação, a autenticação e a conversão histórica fazem parte da evolução do produto.
+O ciclo completo de aprovação, a autenticação e a conversão histórica fazem parte da evolução do produto.

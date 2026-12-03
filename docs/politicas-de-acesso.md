@@ -32,7 +32,7 @@ O teste de integração confere a recusa de exclusão e de execução de procedu
 
 ## Decisões em relação ao exemplo do professor
 
-O exemplo hoteleiro proíbe `DELETE` em tabelas transacionais. No recorte do ControlTrip, excluir despesas faz parte do CRUD solicitado: o operador recebe essa permissão, o gatilho confere viagem aprovada em BRL e a auditoria mantém o registro da exclusão. Essa diferença precisa ser explicada na apresentação, em vez de declarar que a política do exemplo foi copiada integralmente.
+O exemplo hoteleiro proíbe `DELETE` em tabelas transacionais. No recorte do ControlTrip, excluir despesas faz parte do CRUD solicitado: o operador recebe essa permissão, o gatilho confere viagem aprovada em BRL e a auditoria mantém o registro da exclusão.
 
 Fontes da configuração: `sql/07_papeis.sql`, `sql/configurar-logins.sql` e `sql/06_recursos_mvp.sql`.
 
