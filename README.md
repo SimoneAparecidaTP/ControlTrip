@@ -1,57 +1,57 @@
 # Sistema de Controle de Viagens Corporativas — ControlTrip
 
-> Trabalho Final A1 — Banco de Dados I | Ciência da Computação | UNOESC São Miguel do Oeste — 2026/01
-> Professor: Roberson Junior Fernandes Alves
+> Trabalho Final Integrado — Programação II, Engenharia de Software I e Banco de Dados II
+>
+> Ciência da Computação | UNOESC São Miguel do Oeste | 2026/02
+>
+> Professores: Otília Donato Barbosa, Franciele Carla Petry e Roberson Junior Fernandes Alves
 
 ---
 
 ## Resumo
 
-O **ControlTrip** é um sistema de gerenciamento e controle de deslocamentos corporativos e Relatórios de Despesas de Viagem (RDV). Desenvolvido para facilitar a prestação de contas de colaboradores em trânsito, o sistema modela o fluxo completo de uma viagem corporativa: desde o planejamento inicial vinculado a um projeto (Ordem de Serviço) até o acerto final de contas, com o lançamento de despesas individuais (hospedagem, alimentação, transporte) em diversas moedas e a respectiva conversão cambial.
+O **ControlTrip** organiza despesas de viagens corporativas e apoia a prestação de contas dos colaboradores. Este trabalho apresenta a evolução do modelo de Banco de Dados I para um MVP em Java, com persistência no PostgreSQL e documentação de Engenharia de Software. O recorte aprovado para esta entrega contempla o cadastro, a consulta, a edição e a exclusão de despesas em viagens previamente cadastradas, o cálculo de totais e a exportação de relatórios em CSV. A implementação utiliza Java 21, Spring Boot e JPA/Hibernate, na estrutura de classes trabalhada em aula. O banco conserva os cadastros e relacionamentos originais e acrescenta uma view, auditoria, gatilhos, procedures e grupos de acesso. Os valores monetários são tratados com precisão decimal e os totais respeitam a moeda de cada viagem. O código aplica encapsulamento, herança e polimorfismo e possui documentação JavaDoc. Os testes e as evidências registradas verificam validações, persistência, relatórios e regras de acesso. A aprovação completa de viagens, a autenticação web e a conversão histórica de moedas permanecem como evoluções do produto.
 
-A modelagem de dados foi rigorosamente projetada seguindo as regras de normalização até a **Terceira Forma Normal (3FN)**, garantindo a integridade dos dados, ausência de redundâncias e alta rastreabilidade fiscal para auditorias corporativas.
+**Palavras-chave:** Java. PostgreSQL. Despesas de viagem. Programação orientada a objetos.
 
 ---
+
+## Introdução e modelo de negócio
+
+O controle de gastos em deslocamentos corporativos exige relacionar cada lançamento à viagem, classificar a despesa e disponibilizar informações para a prestação de contas. O ControlTrip modela funcionários, centros de custo, destinos, ordens de serviço, moedas, viagens e despesas.
+
+No MVP, o colaborador seleciona uma viagem existente e registra categoria, data, pagamento, valor, referência do comprovante e observação. A página apresenta os lançamentos e o total atualizado e permite exportar os dados para uma planilha. A referência do comprovante é textual, como `nota-hotel.pdf`; não há upload do arquivo.
+
+O escopo desta etapa foi aprovado como **CRUD de despesas**. A escrita é permitida para viagens com status **APROVADO** e moeda **BRL**; outras viagens podem ser consultadas e exportadas na moeda original. A descrição completa do produto do semestre anterior está no [README de Banco de Dados I](docs/legado/README-BDI.md).
 
 ## Requisitos Funcionais
 
-| ID | Descrição |
-|----|-----------|
-| RF01 | O sistema deve permitir o cadastro de funcionários com nome completo e CPF único. |
-| RF02 | O sistema deve gerenciar os setores organizacionais que respondem como centros de custos. |
-| RF03 | O sistema deve permitir o cadastro geográfico de Estados e Cidades associadas. |
-| RF04 | O sistema deve cadastrar Ordens de Serviço (OS) vinculadas a projetos comerciais ou de infraestrutura. |
-| RF05 | O sistema deve permitir classificar despesas por Categorias contábeis (ex: Alimentação, Hospedagem). |
-| RF06 | O sistema deve gerenciar moedas estrangeiras e suas respectivas taxas de conversão de câmbio para BRL. |
-| RF07 | O sistema deve registrar solicitações de viagem vinculando o funcionário responsável, destino, setor, OS e moeda de acerto. |
-| RF08 | O sistema deve gerenciar o workflow das viagens através dos status: `RASCUNHO`, `PENDENTE`, `APROVADO`, `REJEITADO` e `CONCLUIDO`. |
-| RF09 | O sistema deve registrar múltiplos funcionários que compartilham o mesmo deslocamento (relação N:M). |
-| RF10 | O sistema deve registrar lançamentos individuais de despesas informando valor, data, forma de pagamento, anexo digitalizado e observação. |
-| RF11 | O sistema deve permitir o cálculo automático do custo total acumulado de uma viagem. |
-| RF12 | O sistema deve realizar a conversão cambial dinâmica com base na taxa histórica de conversão registrada para a moeda. |
-| RF13 | O sistema deve emitir relatório consolidado de despesas totais por viagem com conversão de câmbio para BRL. |
-| RF14 | O sistema deve listar as viagens por funcionário e setor para acompanhamento gerencial. |
-| RF15 | O sistema deve gerar relatórios de faturamento e representatividade de custos por categoria de despesa. |
-| RF16 | O sistema deve consolidar o andamento e quantidade de viagens ativas e concluídas agrupadas por Ordem de Serviço (OS). |
-| RF17 | O sistema deve emitir relatório de despesas agrupado mensalmente por período e moeda. |
+| ID | Descrição no MVP | Caso de uso |
+| --- | --- | --- |
+| CT-RF10 | Registrar despesa com categoria, data, pagamento, valor, referência textual do comprovante e observação. | UC05 |
+| CT-RF11 | Calcular o total das despesas da viagem na moeda original. | UC01 |
+| CT-RF13 | Consultar o relatório detalhado da viagem selecionada. | UC01 |
+| CT-RF18 | Editar uma despesa preservando seu identificador e sua viagem. | UC06 |
+| CT-RF19 | Excluir uma despesa após confirmação. | UC07 |
+| CT-RF20 | Exportar o relatório com cabeçalho, lançamentos e total em CSV. | UC08 |
 
----
+A [especificação do MVP](docs/especificacao-mvp.md) contém as regras, pré-condições, fluxo principal, alternativas e rastreabilidade. Os cadastros de apoio e as viagens são preparados por SQL. Cadastro de viagens pela interface, fluxo completo de aprovação, login web e conversão histórica de moedas são evoluções.
 
 ## Requisitos Não Funcionais
 
 | ID | Descrição |
-|----|-----------|
-| RNF01 | O banco de dados deve ser implementado no **PostgreSQL** (versão 14 ou superior). |
-| RNF02 | O modelo relacional deve estar normalizado até a **3FN** (Terceira Forma Normal). |
-| RNF03 | Todos os campos obrigatórios e chaves estrangeiras devem ser protegidos com restrições `NOT NULL`. |
-| RNF04 | O CPF de funcionários deve conter exatamente 11 caracteres numéricos, validados via expressão regular (`CHECK`). |
-| RNF05 | Valores de despesas e cotações cambiais devem usar precisão decimal fixa via tipo `NUMERIC`. |
-| RNF06 | A data de término de fechamento da viagem deve ser igual ou superior à data de início da viagem (via `CHECK`). |
-| RNF07 | A data de fechamento do prazo da viagem deve ser igual ou superior à data de criação do registro (via `CHECK`). |
-| RNF08 | Os status de viagens e formas de pagamento permitidas devem ser validados via cláusula `CHECK`. |
-| RNF09 | Exclusões de registros pai críticos (como funcionários e moedas) devem ser impedidas se houver registros filhos vinculados (`RESTRICT`). |
-| RNF10 | Exclusões de viagens devem ser propagadas em cascata (`CASCADE`) para limpar os dados de despesas e tabelas associativas relacionadas. |
-| RNF11 | Índices de performance devem ser aplicados a chaves estrangeiras, colunas de status e campos de busca por período para otimização de junções. |
+| --- | --- |
+| RNF01 | Persistir os dados no PostgreSQL local; o ambiente atual utiliza PostgreSQL 18. |
+| RNF02 | Manter o modelo relacional organizado em cadastros e associações, com justificativas de normalização até a 3FN. |
+| RNF03 | Proteger os campos obrigatórios com NOT NULL e os relacionamentos com chaves estrangeiras. |
+| RNF04 | Exigir CPF único com 11 caracteres numéricos por UNIQUE e CHECK. |
+| RNF05 | Utilizar NUMERIC para valores e cotações; no Java, utilizar BigDecimal para despesas e totais. |
+| RNF06 | Validar a ordem entre início e término da viagem por CHECK. |
+| RNF07 | Validar o prazo de fechamento em relação à data de criação por CHECK. |
+| RNF08 | Restringir os estados da viagem e as formas de pagamento aos valores previstos no banco. |
+| RNF09 | Impedir exclusões de cadastros referenciados com RESTRICT. |
+| RNF10 | Preservar as cascatas de despesas e participantes definidas para exclusão de viagem. |
+| RNF11 | Manter índices para relacionamentos, situação e buscas por período. |
 
 ---
 
@@ -59,58 +59,229 @@ A modelagem de dados foi rigorosamente projetada seguindo as regras de normaliza
 
 ![Diagrama Entidade-Relacionamento — ControlTrip](docs/diagrama-er.png)
 
-> O modelo lógico relacional detalhado com justificativas de normalização está em [`docs/diagrama-relacional.md`](docs/diagrama-relacional.md).
+O esquema atual possui **11 tabelas, 48 campos e 10 chaves estrangeiras**. A notação apresenta PK, FK, unicidade, cardinalidades e campos obrigatórios. `viagem_funcionario` possui chave primária composta. A auditoria guarda IDs históricos sem FK para manter os eventos após a exclusão da despesa. Somente `antes` e `depois` da auditoria aceitam NULL.
 
----
+- [Modelo relacional e normalização](docs/diagrama-relacional.md).
+- [Dicionário de dados das 11 tabelas](docs/dicionario-de-dados.md).
+- [ER em PDF vetorial](docs/diagrama-er.pdf), [SVG editável](docs/diagrama-er.svg) e [fonte Mermaid](docs/diagrama-er.mmd).
 
 ## Tecnologias Utilizadas
 
 | Tecnologia | Finalidade |
-|------------|------------|
-| PostgreSQL 16 | Sistema Gerenciador de Banco de Dados (SGBD) |
-| SQL (DDL / DML) | Criação do esquema físico, chaves, índices, dados de teste e consultas agregadas |
-| Git / GitHub | Controle de versão e versionamento do repositório acadêmico |
+| --- | --- |
+| Java 21 | Entidades, regras de validação e geração de relatórios. |
+| Spring Boot 4.1.1 | Inicialização da aplicação e API HTTP. |
+| Spring Data JPA / Hibernate | Mapeamento e persistência dos dados. |
+| PostgreSQL 18 | Tabelas, relacionamentos, view, constraints, gatilhos e procedures. |
+| HTML, CSS e JavaScript | Página de consulta e manutenção das despesas. |
+| Bootstrap Icons | Ícones junto aos textos dos controles. |
+| OpenCSV 5.12.0 | Exportação dos lançamentos em CSV. |
+| Maven Wrapper | Construção, dependências, testes e JavaDoc. |
+| Git / GitHub | Versionamento do código e da documentação acadêmica. |
+
+## Arquitetura e conceitos de POO
+
+O fluxo da aplicação é **navegador → controller → repository → PostgreSQL**. Os pacotes `model`, `controller` e `repository` seguem a estrutura estudada em Programação II. As classes de relatório ficam no pacote `relatorio`.
+
+| Conceito | Implementação |
+| --- | --- |
+| Encapsulamento | Atributos privados, métodos de acesso e validação em `Despesa`. |
+| Herança | `RelatorioParaApi` e `RelatorioCsv` estendem `RelatorioDespesas<T>`. |
+| Polimorfismo | `gerar()` utiliza `formatar()`, sobrescrito para JSON e CSV. |
+| Classe abstrata | `RelatorioDespesas<T>` compartilha consulta e preparação do relatório. |
+| Enumeração | `Pagamento` representa os métodos de pagamento permitidos. |
+| JavaDoc | Classes e operações documentadas no código e exportadas em HTML. |
+
+A hierarquia dos relatórios segue Template Method: a classe abstrata define a geração do relatório e as subclasses implementam a formatação para JSON e CSV.
+
+## Relação com o Exemplo do Professor
+
+O [exemplo do professor](https://github.com/robersonjfa/bd2-exemplo-hotel) orienta a organização em `java/`, `sql/` e `docs/`, a documentação e os recursos de banco. O ControlTrip preserva o formato acadêmico e a autoria da sua main e utiliza Spring/JPA com controller/repository, conforme Programação II. O exemplo utiliza JDBC/DAO/service e menu de console.
+
+O CRUD do ControlTrip grava via JPA e demonstra as duas procedures no SQL; a exclusão de despesas é permitida ao operador e fica registrada na auditoria. O backup utiliza PowerShell no Windows.
+
+## Telas do sistema
+
+![Consulta e manutenção de despesas](docs/imagens/tela-despesas.jpg)
+
+A tela apresenta a seleção da viagem, o responsável, a situação, o total e os controles para cadastrar, editar, excluir e exportar despesas. Os registros exibidos são dados fictícios de teste.
+
+## Diagramas UML
+
+O [projeto nativo do Visual Paradigm](docs/uml/ControlTrip_MVP.vpp) contém os cinco diagramas UML. O [guia de leitura](docs/uml/LEIA-ME.md) explica o recorte de cada um. O ER dentro desse `.vpp` ainda é legado; o ER atual de 11 tabelas é o apresentado acima em PNG/PDF/SVG.
+
+### Casos de uso
+
+![Casos de uso](docs/uml/imagens/01-UML-01-Casos-de-uso-MVP.png)
+
+O colaborador consulta, cadastra, edita, exclui e exporta despesas.
+
+### Classes
+
+![Classes do CRUD e dos relatórios](docs/uml/imagens/02-UML-02-Classes-CRUD-e-relatorios.png)
+
+As entidades, repositories e classes de relatório representam o recorte implementado. Getters, setters e parte dos membros foram omitidos para facilitar a leitura.
+
+### Atividades
+
+![Atividades de registro](docs/uml/imagens/03-UML-03-Atividades-Registrar-despesa.png)
+
+O cadastro inclui preenchimento, validação, gravação, auditoria, sucesso e falhas.
+
+### Estados
+
+![Estados da viagem](docs/uml/imagens/04-UML-04-Estados-da-viagem-Evolucao-planejada.png)
+
+O diagrama documenta o ciclo completo planejado. O MVP consulta os estados e restringe a escrita; as transições do fluxo de aprovação são evolução do produto.
+
+### Sequência
+
+![Sequência do UC05](docs/uml/imagens/05-UML-05-Sequencia-UC05-fluxo-principal.png)
+
+O diagrama apresenta o fluxo principal do cadastro. As alternativas estão na especificação e no diagrama de atividades.
 
 ---
 
 ## Estrutura do Repositório
 
-```text
-ControlTrip/
-├── docs/
-│   ├── diagrama-er.png          # Diagrama Entidade-Relacionamento visual
-│   ├── diagrama-relacional.md   # Modelo lógico, relações e normalização
-│   └── dicionario-de-dados.md   # Dicionário de dados completo das 10 tabelas
-└── sql/
-    ├── 01_create_database.sql   # Criação física do banco de dados
-    ├── 02_create_tables.sql     # Criação de tabelas, chaves e constraints
-    ├── 03_indexes.sql           # Criação de índices de busca e performance
-    ├── 04_dados_exemplo.sql     # Dados fictícios para simulação de relatórios
-    └── 05_consultas.sql         # 5 relatórios de consultas de negócios exigidas
+| Caminho | Conteúdo |
+| --- | --- |
+| `README.md` | Apresentação do trabalho, requisitos, modelagem, resultados e execução. |
+| `java/` | Projeto Maven, código Java, página e testes. |
+| `scripts/` | Preparação, inicialização, logins, backup e verificação no Windows. |
+| `sql/01_create_database.sql` | Referência de criação da base no formato do projeto original. |
+| `sql/02_create_tables.sql` | Tabelas, chaves e constraints. |
+| `sql/03_indexes.sql` | Índices do modelo. |
+| `sql/04_dados_exemplo.sql` | Dados fictícios de demonstração. |
+| `sql/05_consultas.sql` | Cinco relatórios atuais, com view e agregações. |
+| `sql/06_recursos_mvp.sql` | View, auditoria, dois gatilhos e duas procedures. |
+| `sql/07_papeis.sql` | Grupos e concessões de acesso. |
+| `sql/legado/` | Consultas preservadas de Banco de Dados I. |
+| `docs/diagrama-relacional.md` | Modelo atual e justificativas de normalização. |
+| `docs/dicionario-de-dados.md` | Tipos, chaves, nulidade e restrições do esquema atual. |
+| `docs/uml/` | Diagramas nativos, imagens e fontes PlantUML. |
+| `docs/evidencias/` | Registros de teste identificados por data e escopo. |
+| `docs/legado/` | Documentação histórica do semestre anterior. |
+
+As tabelas e os índices originais foram preservados. A sequência SQL principal está em `sql/`, seguindo a organização da `main`. Os arquivos antigos de modelo, dicionário e consultas estão identificados nas pastas de legado.
+
+## Como Executar
+
+Instale Git, JDK 21 e PostgreSQL 18. Configure `JAVA_HOME` para o JDK 21 e mantenha o serviço do PostgreSQL em execução. A aplicação utiliza `127.0.0.1:5432`, banco `controltrip`, e a página utiliza a porta `8081`.
+
+```powershell
+git clone https://github.com/SimoneAparecidaTP/ControlTrip.git
+Set-Location -LiteralPath '.\ControlTrip'
+Copy-Item -LiteralPath '.env.example' -Destination '.env'
 ```
 
----
+Edite o `.env` e informe em `POSTGRES_USER` e `POSTGRES_PASSWORD` o usuário administrador e a senha definidos na instalação do PostgreSQL. Os valores padrão de host, porta e banco estão em `.env.example`. As senhas locais não são versionadas.
 
-## Como Executar os Scripts
+Prepare a base e os logins:
 
-Certifique-se de possuir o PostgreSQL instalado localmente e o terminal (`psql`) configurado.
-
-```bash
-# 1. Criação do Banco de Dados
-psql -U postgres -f sql/01_create_database.sql
-
-# 2. Criação das Tabelas e Constraints (no banco controltrip)
-psql -U postgres -d controltrip -f sql/02_create_tables.sql
-
-# 3. Criação dos Índices de Performance
-psql -U postgres -d controltrip -f sql/03_indexes.sql
-
-# 4. Inserção de Dados Fictícios de Exemplo
-psql -U postgres -d controltrip -f sql/04_dados_exemplo.sql
-
-# 5. Execução dos Relatórios Financeiros e Gerenciais
-psql -U postgres -d controltrip -f sql/05_consultas.sql
+```powershell
+.\scripts\Preparar-Banco.ps1
+.\scripts\Configurar-Acessos.ps1
 ```
+
+Se o Windows bloquear os scripts, habilite a execução somente na janela atual com `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
+
+No Eclipse:
+
+1. Importe a pasta `java/` em **File → Import → Maven → Existing Maven Projects**.
+2. Selecione o **JDK 21**. Se o projeto já estiver aberto, pressione **F5** para atualizar os recursos.
+3. Execute `br.edu.unoesc.controltrip.Application` em **Run As → Java Application**.
+4. Aguarde `Started Application` no Console e abra [http://127.0.0.1:8081](http://127.0.0.1:8081).
+
+O Spring carrega o `.env` da raiz do repositório. Variáveis em **Run Configurations → Environment** têm prioridade e devem corresponder ao banco local. A aplicação utiliza o login restrito `controltrip_app`; o administrador é usado somente na preparação e na manutenção.
+
+O preparo cria o banco se ele não existir, carrega os dados de exemplo em uma base vazia e reaplica os recursos de `06` e `07` em uma base já preparada. As consultas de `05_consultas.sql` são executadas depois, pois dependem da view do SQL 06.
+
+| Recurso | Endereço ou arquivo |
+| --- | --- |
+| Página e API | [http://127.0.0.1:8081](http://127.0.0.1:8081) |
+| PostgreSQL / DBeaver | `127.0.0.1:5432`, banco `controltrip` |
+| JavaDoc HTML | [docs/javadoc/index.html](docs/javadoc/index.html), para abrir no navegador após clonar o projeto |
+| JavaDoc regenerado pelo Maven | `java/target/reports/apidocs/index.html` |
+
+O terminal com `Iniciar-ControlTrip.cmd` permanece disponível para execução via Maven. `Ctrl+C` encerra o Java. Para outra porta HTTP, execute `scripts/Iniciar-Aplicacao.ps1 -Porta 8082`. O banco continua sendo gerenciado pelo serviço do PostgreSQL do Windows. Consulte o [guia do PostgreSQL e do Eclipse](docs/ambiente-postgresql.md).
+
+## Consultas e Relatórios
+
+Os cinco relatórios abaixo estão em [`sql/05_consultas.sql`](sql/05_consultas.sql). A view une despesa, viagem, categoria e moeda, mantendo uma linha por despesa. Os participantes da viagem não são unidos às linhas usadas na soma, evitando duplicação de valores. As agregações separam as moedas.
+
+| Consulta | Resultado | Recursos SQL |
+| --- | --- | --- |
+| 1 | Despesas detalhadas de uma viagem | View com JOINs, filtro e ordenação. |
+| 2 | Quantidade e total por viagem e moeda | COUNT, SUM e GROUP BY. |
+| 3 | Quantidade, total e média por categoria e moeda | COUNT, SUM, AVG e GROUP BY. |
+| 4 | Total mensal por moeda | DATE_TRUNC, SUM e GROUP BY. |
+| 5 | Responsável, setor, situação e total da viagem | JOIN, LEFT JOIN, COALESCE, SUM e GROUP BY. |
+
+```sql
+-- Uma viagem é uma linha por despesa, independentemente do número de participantes.
+SELECT * FROM vw_despesas_por_viagem
+WHERE viagemid = (SELECT id FROM viagem WHERE justificativa = 'Demonstração MVP A')
+ORDER BY data, id;
+
+-- Totais em moeda original, sem somar moedas diferentes.
+SELECT viagemid, moeda, count(*) AS quantidade, sum(valor) AS total
+FROM vw_despesas_por_viagem GROUP BY viagemid, moeda ORDER BY viagemid;
+
+SELECT categoria, moeda, count(*) AS quantidade, sum(valor) AS total, avg(valor) AS media
+FROM vw_despesas_por_viagem
+GROUP BY categoria, moeda ORDER BY categoria, moeda;
+
+SELECT date_trunc('month', data)::date AS mes, moeda, sum(valor) AS total
+FROM vw_despesas_por_viagem GROUP BY mes, moeda ORDER BY mes, moeda;
+
+SELECT v.id, f.nome AS responsavel, s.nome AS setor, v.status,
+       coalesce(sum(d.valor), 0) AS total, m.unidade_monetaria AS moeda
+FROM viagem v JOIN funcionario f ON f.id = v.funcionarioid
+JOIN setor s ON s.id = v.setorid JOIN moeda m ON m.id = v.moedaid
+LEFT JOIN vw_despesas_por_viagem d ON d.viagemid = v.id
+GROUP BY v.id, f.nome, s.nome, m.unidade_monetaria ORDER BY v.id;
+```
+
+## Validação, acesso e auditoria
+
+O formulário e a API exigem dados válidos. O banco complementa a validação com constraints e gatilhos. A API retorna 400 para dados inválidos, 404 para registros ausentes e 409 para conflitos de elegibilidade ou integridade. As consultas usam parâmetros vinculados e o CRUD utiliza JPA.
+
+| Recurso | Implementação |
+| --- | --- |
+| Elegibilidade da escrita | Viagem aprovada em BRL, conferida no Java e no gatilho. |
+| Integridade monetária | Valor positivo, NUMERIC(15,2) e BigDecimal. |
+| Gatilhos | `tg_validar_despesa_mvp` e `tg_auditar_despesa`. |
+| Procedures | `sp_registrar_despesa` e `sp_corrigir_despesa`. |
+| Operador | Grupo `controltrip_operador`, login `controltrip_app`, com CRUD e execução das procedures. |
+| Consulta | Grupo `controltrip_consulta`, login `controltrip_auditor`, com leitura dos relatórios. |
+| Auditoria | Operação, usuário da sessão, horário e snapshots antes/depois em JSONB. |
+
+Os dois grupos recebem SELECT em `setor` para executar a quinta consulta. As permissões são do PostgreSQL; o MVP não possui login na página. A API grava por JPA e as procedures são demonstradas no aceite SQL. Consulte as [políticas de acesso](docs/politicas-de-acesso.md).
+
+## Backup, Testes e JavaDoc
+
+A documentação HTML das classes e dos métodos está em [docs/javadoc/index.html](docs/javadoc/index.html). Os comentários JavaDoc permanecem no código-fonte; o comando abaixo regenera o HTML a partir deles.
+
+Com o banco funcionando, `scripts/Backup-Restore.ps1` gera o dump e confere a restauração em uma base separada. Os arquivos ficam em `backups/`, fora do Git. Para restaurar em uma base nova e vazia, utilize `scripts/Preparar-Banco.ps1 -BackupPath '.\backups\seu-backup.dump'`. A restauração é recusada quando já existem tabelas. Veja o [procedimento completo](docs/backup-restore.md).
+
+Na pasta `java/`:
+
+```powershell
+.\mvnw.cmd test
+.\mvnw.cmd package
+.\mvnw.cmd org.apache.maven.plugins:maven-javadoc-plugin:3.12.0:javadoc
+```
+
+O roteiro `scripts/Verificar-Entrega.ps1` verifica construção, backup/restore, regras SQL, integração em uma cópia separada e JavaDoc. Os registros disponíveis incluem cinco testes unitários e o aceite HTTP de 46 conferências de 29/11/2026. Os resultados têm data e escopo próprios em [verificação do MVP](docs/verificacao-mvp.md).
+
+## Resultados e Conclusões
+
+O recorte implementado integra a interface, a API Java e o PostgreSQL para registrar, consultar, editar, excluir e exportar despesas. A persistência e as validações são complementadas pelos recursos do banco. A documentação descreve os relacionamentos e distingue o funcionamento atual das evoluções do produto.
+
+As principais dificuldades envolveram configurar o ambiente local, conferir a prontidão do PostgreSQL e manter código, modelo e consultas coerentes. Os conceitos de POO foram aplicados nas entidades e na hierarquia de relatórios, e as consultas relacionais permitiram consolidar os gastos sem misturar moedas nem duplicar despesas pelos participantes.
+
+Os próximos passos do produto incluem autenticação web, aprovação completa das viagens e conversão histórica de moedas.
 
 ---
 
@@ -141,6 +312,14 @@ psql -U postgres -d controltrip -f sql/05_consultas.sql
   </tr>
 </table>
 
+## Referências
+
+- UNOESC. [Trabalho Final Integrado — Programação II, Engenharia de Software I e Banco de Dados II](https://on.unoesc.edu.br/course/section.php?id=187652). 2026/02.
+- UNOESC. [Programação II — Trabalho final e avaliações individuais](https://on.unoesc.edu.br/course/section.php?id=143287). 2026/02.
+- UNOESC. [Engenharia de Software I — Apresentação dos trabalhos](https://on.unoesc.edu.br/course/section.php?id=143241). 2026/02.
+- ALVES, Roberson Junior Fernandes. [Exemplo de projeto para Banco de Dados II](https://github.com/robersonjfa/bd2-exemplo-hotel).
+- EQUIPE CONTROLTRIP. [Versão de Banco de Dados I](docs/legado/README-BDI.md). 2026/01.
+
 ---
 
-*Disciplina: Banco de Dados I — Ciência da Computação — UNOESC São Miguel do Oeste — 2026/01*
+*Trabalho Final Integrado — Ciência da Computação — UNOESC São Miguel do Oeste — 2026/02.*

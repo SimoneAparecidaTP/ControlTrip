@@ -1,0 +1,40 @@
+@startuml
+title UC05 Registrar despesa
+actor Colaborador
+boundary Pagina
+control DespesaController
+participant DespesaRepository
+database PostgreSQL
+Colaborador -> Pagina: Salvar formulário
+Pagina -> DespesaController: POST despesas
+activate DespesaController
+note right of DespesaController
+Confere viagem e categoria com seus repositories
+e chama Despesa.validar()
+end note
+alt dados inválidos
+    DespesaController --> Pagina: 400 e mensagem
+    Pagina --> Colaborador: Exibir erro e manter formulário
+else viagem inelegível
+    DespesaController --> Pagina: 409 e mensagem
+    Pagina --> Colaborador: Informar condição da viagem
+else viagem inexistente
+    DespesaController --> Pagina: 404 e mensagem
+else dados válidos
+    DespesaController -> DespesaRepository: saveAndFlush(nova)
+    activate DespesaRepository
+    DespesaRepository -> PostgreSQL: INSERT despesa
+    activate PostgreSQL
+    PostgreSQL -> PostgreSQL: Validar e auditar com gatilhos
+    PostgreSQL --> DespesaRepository: Despesa gravada
+    deactivate PostgreSQL
+    DespesaRepository --> DespesaController: Despesa com ID
+    deactivate DespesaRepository
+    DespesaController --> Pagina: 201 Created
+    Pagina -> DespesaController: GET despesas
+    ref over DespesaController, PostgreSQL: Consultar view pelo RelatorioRepository
+    DespesaController --> Pagina: Linhas e total
+    Pagina --> Colaborador: Exibir lista atualizada
+end
+deactivate DespesaController
+@enduml

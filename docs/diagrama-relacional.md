@@ -1,105 +1,106 @@
-# Diagrama Relacional — ControlTrip
+# Modelo relacional do ControlTrip
 
-## Modelo Lógico Relacional
+O modelo corresponde ao esquema validado pelo Hibernate e pelo catálogo do PostgreSQL: 11 tabelas, 48 colunas e 10 chaves estrangeiras. A tabela `auditoria_despesa` complementa as dez tabelas do semestre anterior. O ER abaixo mostra PK, FK, UNIQUE, campos obrigatórios e cardinalidades em pé de galinha.
+
+![Diagrama ER atual do ControlTrip](diagrama-er.png)
+
+Abra o [PDF vetorial em A3](diagrama-er.pdf) para ampliar ou imprimir, o [SVG](diagrama-er.svg) para edição gráfica, ou a [fonte Mermaid](diagrama-er.mmd) para editar o modelo em texto.
+
+**Leitura:** PK identifica cada registro; FK referencia outra tabela; UK indica uma restrição UNIQUE simples; NN significa NOT NULL. Na tabela `cidade`, a unicidade é do par `(nome, estadoid)`. A chave primária de `viagem_funcionario` é composta pelas duas FKs. Todos os relacionamentos físicos são de 1 para 0..N: cada dependente exige um principal, mas um principal pode existir sem dependentes.
+
+A auditoria aparece separada porque `despesa_id` e `viagem_id` são referências históricas sem FK. Somente os campos `antes` e `depois` aceitam NULL; os demais 46 campos são NOT NULL. A view `vw_despesas_por_viagem` não é uma tabela.
+
+O arquivo `uml/ControlTrip_MVP.vpp` ainda conserva o ER legado de dez tabelas. As exportações acima representam o esquema atual; a sincronização do ER nativo no Visual Paradigm permanece pendente.
+
+## auditoria_despesa
 
 ```text
-+-----------------------------+     1:N     +-----------------------------+
-|           estado            |------------>|           cidade            |
-+-----------------------------+             +-----------------------------+
-| PK  id            SERIAL    |             | PK  id            SERIAL    |
-|     nome          VARCHAR   |             |     nome          VARCHAR   |
-| UK  uf            CHAR(2)   |             | FK  estadoid      INT       |
-+-----------------------------+             +--------------+--------------+
-                                                           |
-                                                           | 1:N
-                                                           v
-+-----------------------------+             +-----------------------------+
-|         funcionario         |             |           viagem            |
-+-----------------------------+             +-----------------------------+
-| PK  id            SERIAL    |             | PK  id            SERIAL    |
-| UK  cpf           CHAR(11)  |             | FK  funcionarioid INT       |
-|     nome          VARCHAR   |             | FK  cidadeid      INT       |
-+--------------+--------------+             | FK  setorid       INT       |
-               |                            | FK  osid_os       INT       |
-               | 1:N                        | FK  moedaid       INT       |
-               |                            |     status        VARCHAR   |
-               |                            |     justificativa VARCHAR   |
-               |                            |     data_criacao  DATE      |
-               |      +---------------------+     data_fechamento DATE    |
-               |      | 1:N                       data_inicio_viagem DATE |
-               v      v                           data_term_fech  DATE    |
-+-----------------------------+             +--------------+--------------+
-|     viagem_funcionario      |                            |
-+-----------------------------+                            | 1:N
-| PK,FK viagemid      INT     |                            |
-| PK,FK funcionarioid INT     |                            v
-+-----------------------------+             +-----------------------------+
-|            setor            |             |           despesa           |
-+-----------------------------+             +-----------------------------+
-| PK  id            SERIAL    |             | PK  id            SERIAL    |
-| UK  nome          VARCHAR   |             | FK  viagemid      INT       |
-+--------------+--------------+             | FK  categoriaid   INT       |
-               |                            |     data          DATE      |
-               | 1:N                        |     pagamento     VARCHAR   |
-               v                            |     valor         NUMERIC   |
-               |                            |     anexo         VARCHAR   |
-               |                            |     observacao    VARCHAR   |
-               |                            +--------------+--------------+
-               |                                           ^
-+--------------+              +----------------------------+ 1:N
-|              |              |
-|              v              | 1:N
-|       +--------------+      |             +-----------------------------+
-|       |    viagem    |------+             |          categoria          |
-|       +--------------+                    +-----------------------------+
-|              ^                            | PK  id            SERIAL    |
-|              | 1:N                        | UK  nome_da_cat   VARCHAR   |
-|              |                            +-----------------------------+
-+------------->|
-               | 1:N
-+--------------+--------------+             +-----------------------------+
-|             os              |             |            moeda            |
-+-----------------------------+             +-----------------------------+
-| PK  id_os         SERIAL    |             | PK  id            SERIAL    |
-|     descricao     VARCHAR   |             | UK  unid_monetaria VARCHAR  |
-+-----------------------------+             |     cotacao_conversao NUM   |
-                                            +-----------------------------+
+auditoria_despesa(id BIGINT PK, despesa_id INTEGER, viagem_id INTEGER, operacao VARCHAR(10), usuario TEXT, instante TIMESTAMPTZ, antes JSONB, depois JSONB)
 ```
 
----
+## categoria
 
-## Relacionamentos e Cardinalidades
+```text
+categoria(id INTEGER PK, nome_da_categoria VARCHAR(30))
+```
 
-| Relacionamento | Cardinalidade | Descrição |
-|----------------|---------------|-----------|
-| `estado` -> `cidade` | 1:N | Um estado possui diversas cidades associadas. |
-| `cidade` -> `viagem` | 1:N | Uma cidade pode ser o destino de múltiplas viagens. |
-| `setor` -> `viagem` | 1:N | Um setor corporativo pode realizar/custear várias viagens. |
-| `os` -> `viagem` | 1:N | Uma Ordem de Serviço pode demandar múltiplas viagens. |
-| `moeda` -> `viagem` | 1:N | Uma moeda (como USD, EUR ou BRL) é usada para consolidar e converter os custos de diversas viagens. |
-| `funcionario` -> `viagem` | 1:N | Um funcionário pode ser o responsável/solicitante de várias viagens. |
-| `viagem` -> `viagem_funcionario` | 1:N | Uma viagem pode registrar vários funcionários associados (N:M). |
-| `funcionario` -> `viagem_funcionario` | 1:N | Um funcionário pode participar como acompanhante de várias viagens (N:M). |
-| `viagem` -> `despesa` | 1:N | Uma viagem gera múltiplos lançamentos individuais de despesas. |
-| `categoria` -> `despesa` | 1:N | Uma categoria de gastos classifica diversas despesas do sistema. |
+## cidade
 
----
+```text
+cidade(id INTEGER PK, nome VARCHAR(60), estadoid INTEGER FK)
+```
 
-## Normalização e Regras de Negócio
+## despesa
 
-O modelo físico de dados foi totalmente estruturado seguindo as regras da **Terceira Forma Normal (3FN)**:
+```text
+despesa(id INTEGER PK, viagemid INTEGER FK, categoriaid INTEGER FK, data DATE, pagamento VARCHAR(25), valor NUMERIC(15,2), anexo VARCHAR(255), observacao VARCHAR(80))
+```
 
-1. **Primeira Forma Normal (1FN):**
-   * Todos os atributos são atômicos e divisíveis (por exemplo, `nome` e `justificativa` são simples e diretos).
-   * Não existem grupos repetitivos ou vetores de dados em colunas. As despesas são registradas em sua própria entidade (`despesa`) ligada por chave estrangeira, ao invés de listas ou campos concatenados.
+## estado
 
-2. **Segunda Forma Normal (2FN):**
-   * O modelo já atende à 1FN.
-   * Todos os atributos que não são chaves dependem totalmente da totalidade da Chave Primária correspondente.
-   * A tabela associativa `viagem_funcionario` possui chave composta (`viagemid`, `funcionarioid`) e não possui atributos adicionais dependentes parciais da chave.
+```text
+estado(id INTEGER PK, nome VARCHAR(50), uf CHAR(2))
+```
 
-3. **Terceira Forma Normal (3FN):**
-   * O modelo atende à 2FN.
-   * Não existem dependências transitivas (atributos não chaves dependendo de outros atributos não chaves).
-   * O mapeamento de localização foi dividido em `estado` e `cidade` para que dados do estado (como a UF) dependam unicamente da chave de estado, evitando redundâncias e inconsistências na tabela de cidades ou viagens.
-   * A conversão de câmbio é baseada na tabela de indexação de moedas externa (`moeda`).
+## funcionario
+
+```text
+funcionario(id INTEGER PK, cpf CHAR(11), nome VARCHAR(60))
+```
+
+## moeda
+
+```text
+moeda(id INTEGER PK, unidade_monetaria VARCHAR(5), cotacao_conversao NUMERIC(10,4))
+```
+
+## os
+
+```text
+os(id_os INTEGER PK, descricao VARCHAR(255))
+```
+
+## setor
+
+```text
+setor(id INTEGER PK, nome VARCHAR(60))
+```
+
+## viagem
+
+```text
+viagem(id INTEGER PK, funcionarioid INTEGER FK, cidadeid INTEGER FK, setorid INTEGER FK, osid_os INTEGER FK, moedaid INTEGER FK, status VARCHAR(20), justificativa VARCHAR(255), data_criacao DATE, data_fechamento DATE, data_inicio_viagem DATE, data_termino_fechamento DATE)
+```
+
+## viagem_funcionario
+
+```text
+viagem_funcionario(viagemid INTEGER PK FK, funcionarioid INTEGER PK FK)
+```
+
+## Relacionamentos
+
+| Tabela de origem | Coluna | Referência | Cardinalidade |
+| --- | --- | --- | --- |
+| `cidade` | `estadoid` | `estado.id` | Cada origem referencia 1 destino; um destino pode ter 0..N origens. |
+| `despesa` | `categoriaid` | `categoria.id` | Cada origem referencia 1 destino; um destino pode ter 0..N origens. |
+| `despesa` | `viagemid` | `viagem.id` | Cada origem referencia 1 destino; um destino pode ter 0..N origens. |
+| `viagem` | `cidadeid` | `cidade.id` | Cada origem referencia 1 destino; um destino pode ter 0..N origens. |
+| `viagem` | `funcionarioid` | `funcionario.id` | Cada origem referencia 1 destino; um destino pode ter 0..N origens. |
+| `viagem` | `moedaid` | `moeda.id` | Cada origem referencia 1 destino; um destino pode ter 0..N origens. |
+| `viagem` | `osid_os` | `os.id_os` | Cada origem referencia 1 destino; um destino pode ter 0..N origens. |
+| `viagem` | `setorid` | `setor.id` | Cada origem referencia 1 destino; um destino pode ter 0..N origens. |
+| `viagem_funcionario` | `funcionarioid` | `funcionario.id` | Cada origem referencia 1 destino; um destino pode ter 0..N origens. |
+| `viagem_funcionario` | `viagemid` | `viagem.id` | Cada origem referencia 1 destino; um destino pode ter 0..N origens. |
+
+A auditoria mantém referências históricas sem chaves estrangeiras para os registros de origem. A exclusão de uma despesa não elimina o evento de auditoria. As políticas de acesso impedem a aplicação de escrever diretamente nessa tabela.
+
+## Normalização e decisões de modelagem
+
+Na primeira forma normal, o domínio usa colunas com valores individuais. A associação entre viagens e participantes fica em `viagem_funcionario`, evitando uma lista de funcionários dentro de `viagem`. Os snapshots JSONB da auditoria são registros documentais do evento, separados das tabelas transacionais.
+
+Na segunda forma normal, os atributos das entidades dependem de sua chave primária. A tabela associativa possui somente os dois componentes da chave composta, sem atributos que dependam de apenas um dos componentes.
+
+Na terceira forma normal, nomes de categorias, moedas, cidades, estados e setores ficam em tabelas próprias e são referenciados por chaves estrangeiras. `setorid` identifica o centro de custo da viagem; não é um atributo derivado do responsável, pois `funcionario` não possui setor no esquema legado.
+
+A cotação em `moeda` é um cadastro atual. Como o MVP conserva a moeda da viagem e não executa conversões, ele não presume uma cotação histórica imutável. A conversão e seu histórico são evolução do produto. Os campos legados de datas foram preservados para compatibilidade, inclusive `data_termino_fechamento`; suas limitações de nomenclatura estão registradas na especificação.

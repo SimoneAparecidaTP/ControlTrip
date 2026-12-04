@@ -1,0 +1,4 @@
+﻿"ID";"Viagem";"Data";"Categoria";"Pagamento";"Moeda";"Valor";"Comprovante";"Observação"
+"27";"12";"2026-11-22";"Hospedagem";"DINHEIRO";"BRL";"120,00";"nota-aceite.pdf";"Visita técnica: hospedagem"
+"28";"12";"2026-11-22";"Alimentação";"DINHEIRO";"BRL";"85,00";"nota-aceite.pdf";"Alimentação corrigida"
+"";"";"";"";"";"TOTAL";"205,00";"";""

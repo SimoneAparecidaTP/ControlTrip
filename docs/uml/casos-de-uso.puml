@@ -1,0 +1,20 @@
+@startuml
+top to bottom direction
+actor Colaborador
+rectangle ControlTrip {
+    usecase "Consultar despesas e total\nUC01" as UC01
+    usecase "Registrar despesa\nUC05" as UC05
+    usecase "Editar despesa\nUC06" as UC06
+    usecase "Excluir despesa\nUC07" as UC07
+    usecase "Exportar CSV\nUC08" as UC08
+}
+Colaborador --> UC01
+Colaborador --> UC05
+Colaborador --> UC06
+Colaborador --> UC07
+Colaborador --> UC08
+note bottom of UC05
+Pré-condição de escrita
+viagem aprovada em BRL
+end note
+@enduml
