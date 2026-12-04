@@ -18,15 +18,12 @@ function Read-ProjectConfig {
     $arquivo = Join-Path $raiz '.env'
     if (-not (Test-Path -LiteralPath $arquivo)) {
         Copy-Item -LiteralPath (Join-Path $raiz '.env.example') -Destination $arquivo
-        $texto = [IO.File]::ReadAllText($arquivo)
-        $texto = $texto.Replace('troque_esta_senha_local', [guid]::NewGuid().ToString('N'))
-        [IO.File]::WriteAllText($arquivo, $texto, (New-Object Text.UTF8Encoding($false)))
     }
     $config = @{}
     foreach ($linha in Get-Content -LiteralPath $arquivo -Encoding UTF8) {
         if ($linha -match '^\s*([A-Z_]+)=(.*)$') { $config[$matches[1]] = $matches[2].Trim() }
     }
-    foreach ($item in @{POSTGRES_HOST='127.0.0.1'; POSTGRES_PORT='5433'; POSTGRES_DB='controltrip'; POSTGRES_USER='controltrip'}.GetEnumerator()) {
+    foreach ($item in @{POSTGRES_HOST='127.0.0.1'; POSTGRES_PORT='5432'; POSTGRES_DB='controltrip'; POSTGRES_USER='postgres'}.GetEnumerator()) {
         if (-not $config[$item.Key]) { $config[$item.Key] = $item.Value }
     }
     foreach ($nome in @('POSTGRES_DB', 'POSTGRES_USER')) {
@@ -36,7 +33,9 @@ function Read-ProjectConfig {
     if (-not [int]::TryParse($config['POSTGRES_PORT'], [ref]$porta) -or $porta -lt 1 -or $porta -gt 65535) {
         throw 'POSTGRES_PORT deve ser uma porta valida.'
     }
-    if (-not $config['POSTGRES_PASSWORD']) { throw 'Configure POSTGRES_PASSWORD no .env.' }
+    if (-not $config['POSTGRES_PASSWORD'] -or $config['POSTGRES_PASSWORD'] -eq 'troque_esta_senha_local') {
+        throw 'Configure POSTGRES_PASSWORD no .env com a senha da instalacao local do PostgreSQL.'
+    }
     return $config
 }
 

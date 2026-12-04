@@ -34,4 +34,4 @@ foreach ($nome in @('06_recursos_mvp.sql','07_papeis.sql')) {
     Invoke-Postgres -Config $config -Argumentos @('-f', (Join-Path $raiz ('sql\' + $nome)))
 }
 Invoke-Postgres -Config $config -Argumentos @('-c', 'SELECT id, status, justificativa FROM viagem ORDER BY id;')
-Write-Output 'Banco local preparado. Execute Configurar-Acessos.ps1 e Iniciar-Aplicacao.ps1.'
+Write-Output 'Banco preparado. Execute Configurar-Acessos.ps1 e inicie Application.java pelo Eclipse. Consulte docs/ambiente-postgresql.md.'

@@ -12,6 +12,7 @@
 | 8 | [Backup e restauração](backup-restore.md) | Dump e verificação em base separada. |
 | 9 | [Verificação técnica](verificacao-mvp.md) | Evidências datadas e condições dos testes. |
 | 10 | [Documentação histórica](legado/LEIA-ME.md) | Referências preservadas de Banco de Dados I. |
+| 11 | [JavaDoc](javadoc/index.html) | Documentação HTML das classes, métodos, parâmetros e retornos. |
 
 ## Organização adotada
 

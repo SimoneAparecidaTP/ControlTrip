@@ -19,7 +19,7 @@ Na raiz do projeto, depois de preparar o banco:
 .\scripts\Configurar-Acessos.ps1
 ```
 
-O script cria os logins ausentes, atribui os grupos, testa a autenticação e guarda as senhas no `.env`. Não troca automaticamente a senha de um login já existente. No DBeaver, use host `127.0.0.1`, porta `5433`, banco `controltrip` e a senha correspondente ao login escolhido. Para o auditor, use `AUDITOR_PASSWORD`; para a aplicação, `SPRING_DATASOURCE_PASSWORD`.
+O script cria os logins ausentes, atribui os grupos, testa a autenticação e guarda as senhas no `.env`. Não troca automaticamente a senha de um login já existente. No DBeaver, use host `127.0.0.1`, porta `5432`, banco `controltrip` e a senha correspondente ao login escolhido. Para o auditor, use `AUDITOR_PASSWORD`; para a aplicação, `SPRING_DATASOURCE_PASSWORD`.
 
 Com o login auditor, a consulta abaixo deve funcionar:
 

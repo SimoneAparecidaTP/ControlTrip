@@ -167,35 +167,44 @@ As tabelas e os índices originais foram preservados. A sequência SQL principal
 
 ## Como Executar
 
-Instale Git, JDK 21 e PostgreSQL 18. Configure `JAVA_HOME` para o JDK 21. Na primeira execução, o Maven Wrapper baixa o Maven e as dependências.
+Instale Git, JDK 21 e PostgreSQL 18. Configure `JAVA_HOME` para o JDK 21 e mantenha o serviço do PostgreSQL em execução. A aplicação utiliza `127.0.0.1:5432`, banco `controltrip`, e a página utiliza a porta `8081`.
 
 ```powershell
-git clone --branch mvp-integrado-20261129-211502 https://github.com/SimoneAparecidaTP/ControlTrip.git
+git clone https://github.com/SimoneAparecidaTP/ControlTrip.git
 Set-Location -LiteralPath '.\ControlTrip'
+Copy-Item -LiteralPath '.env.example' -Destination '.env'
+```
+
+Edite o `.env` e informe em `POSTGRES_USER` e `POSTGRES_PASSWORD` o usuário administrador e a senha definidos na instalação do PostgreSQL. Os valores padrão de host, porta e banco estão em `.env.example`. As senhas locais não são versionadas.
+
+Prepare a base e os logins:
+
+```powershell
 .\scripts\Preparar-Banco.ps1
 .\scripts\Configurar-Acessos.ps1
-.\scripts\Iniciar-Aplicacao.ps1
 ```
 
-O MVP está na branch indicada no comando; a `main` ainda preserva a entrega de Banco de Dados I. Se o Windows bloquear os scripts, habilite a execução somente na janela atual:
+Se o Windows bloquear os scripts, habilite a execução somente na janela atual com `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
+No Eclipse:
 
-Os arquivos de relatório (`05_consultas.sql`) devem ser executados depois da preparação, pois dependem da view do SQL 06.
+1. Importe a pasta `java/` em **File → Import → Maven → Existing Maven Projects**.
+2. Selecione o **JDK 21**. Se o projeto já estiver aberto, pressione **F5** para atualizar os recursos.
+3. Execute `br.edu.unoesc.controltrip.Application` em **Run As → Java Application**.
+4. Aguarde `Started Application` no Console e abra [http://127.0.0.1:8081](http://127.0.0.1:8081).
 
-O preparo cria `.env` a partir de `.env.example`, configura uma base própria em `.postgres/data` e carrega os SQLs do MVP. Os logins e as senhas ficam no `.env`, fora do Git. Cada integrante utiliza sua própria base local. O script preserva os dados se a base já estiver preparada; para receber atualizações de `06` e `07`, execute novamente `Preparar-Banco.ps1`.
+O Spring carrega o `.env` da raiz do repositório. Variáveis em **Run Configurations → Environment** têm prioridade e devem corresponder ao banco local. A aplicação utiliza o login restrito `controltrip_app`; o administrador é usado somente na preparação e na manutenção.
+
+O preparo cria o banco se ele não existir, carrega os dados de exemplo em uma base vazia e reaplica os recursos de `06` e `07` em uma base já preparada. As consultas de `05_consultas.sql` são executadas depois, pois dependem da view do SQL 06.
 
 | Recurso | Endereço ou arquivo |
 | --- | --- |
 | Página e API | [http://127.0.0.1:8081](http://127.0.0.1:8081) |
-| PostgreSQL / DBeaver | `127.0.0.1:5433`, banco `controltrip` |
-| JavaDoc gerado | `java/target/reports/apidocs/index.html` |
+| PostgreSQL / DBeaver | `127.0.0.1:5432`, banco `controltrip` |
+| JavaDoc HTML | [docs/javadoc/index.html](docs/javadoc/index.html), para abrir no navegador após clonar o projeto |
+| JavaDoc regenerado pelo Maven | `java/target/reports/apidocs/index.html` |
 
-Para retomar no Windows, abra `Iniciar-ControlTrip.cmd` e mantenha a janela aberta. `Ctrl+C` encerra a aplicação Java. Para outra porta, execute `scripts/Iniciar-Aplicacao.ps1 -Porta 8082`. Pela IDE, configure `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD` e, se necessário, `SERVER_PORT`.
-
-No Eclipse, importe `java/pom.xml` como projeto Maven e selecione JDK 21. Os scripts `Iniciar-Banco.ps1` e `Parar-Banco.ps1` controlam a base local. Consulte o [guia do PostgreSQL](docs/ambiente-postgresql.md) para detalhes do ambiente.
+O terminal com `Iniciar-ControlTrip.cmd` permanece disponível para execução via Maven. `Ctrl+C` encerra o Java. Para outra porta HTTP, execute `scripts/Iniciar-Aplicacao.ps1 -Porta 8082`. O banco continua sendo gerenciado pelo serviço do PostgreSQL do Windows. Consulte o [guia do PostgreSQL e do Eclipse](docs/ambiente-postgresql.md).
 
 ## Consultas e Relatórios
 
@@ -251,6 +260,8 @@ O formulário e a API exigem dados válidos. O banco complementa a validação c
 Os dois grupos recebem SELECT em `setor` para executar a quinta consulta. As permissões são do PostgreSQL; o MVP não possui login na página. A API grava por JPA e as procedures são demonstradas no aceite SQL. Consulte as [políticas de acesso](docs/politicas-de-acesso.md).
 
 ## Backup, Testes e JavaDoc
+
+A documentação HTML das classes e dos métodos está em [docs/javadoc/index.html](docs/javadoc/index.html). Os comentários JavaDoc permanecem no código-fonte; o comando abaixo regenera o HTML a partir deles.
 
 Com o banco funcionando, `scripts/Backup-Restore.ps1` gera o dump e confere a restauração em uma base separada. Os arquivos ficam em `backups/`, fora do Git. Para restaurar em uma base nova e vazia, utilize `scripts/Preparar-Banco.ps1 -BackupPath '.\backups\seu-backup.dump'`. A restauração é recusada quando já existem tabelas. Veja o [procedimento completo](docs/backup-restore.md).
 
